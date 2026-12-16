@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -6,385 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ज्ञान सागर | आरिफ आलम</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
-header{background:linear-gradient(120deg,#102c70,#087eaa);color:white;text-align:center;padding:24px 12px}
-header h1{font-size:32px;margin:8px}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
+header{background:linear-gradient(120deg,#102c70,#087eaa);color:white;text-align:center;padding:22px 12px}
+header h1{font-size:32px;margin:8px}nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
 button{border:0;border-radius:9px;padding:11px 15px;background:#1263a5;color:white;font-weight:bold;cursor:pointer}
-nav button{background:#e7f1ff;color:#124477}
-.container{max-width:1000px;margin:auto;padding:16px}
+nav button{background:#e7f1ff;color:#124477}.container{max-width:1000px;margin:auto;padding:16px}
 .panel,.welcome{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 9px #0001}
-h2{color:#104c83}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:15px 0}
+h2{color:#104c83}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:15px 0}
 .card{background:white;border:1px solid #dce7f5;border-radius:13px;padding:18px 10px;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0001}
-.card:active{background:#e8f2ff}
-.emoji{font-size:30px}
-.card h3{font-size:16px;margin:9px 0 4px}
-.card p{font-size:12px;color:#64748b;margin:4px}
-.item{background:#f5f8ff;padding:14px;border-radius:10px;margin:10px 0;border:1px solid #dbeafe}
+.card:active{background:#e8f2ff}.emoji{font-size:30px}.card h3{font-size:16px;margin:9px 0 4px}
+.card p{font-size:12px;color:#64748b;margin:4px}.item{background:#f5f8ff;padding:14px;border-radius:10px;margin:10px 0;border:1px solid #dbeafe}
 input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-textarea{min-height:110px}
-label{font-weight:bold;font-size:14px}
-.hidden{display:none}
-.back{background:#475569;margin-bottom:12px}
-.green{background:#15803d}
-.danger{background:#b42318}
-.small{font-size:12px;color:#64748b}
-footer{background:#102c70;color:white;text-align:center;padding:22px;margin-top:30px}
-a{color:#075eaa;word-break:break-all}
+textarea{min-height:110px}label{font-weight:bold;font-size:14px}.hidden{display:none}.back{background:#475569;margin-bottom:12px}
+.green{background:#15803d}.danger{background:#b42318}.small{font-size:12px;color:#64748b}footer{background:#102c70;color:white;text-align:center;padding:22px;margin-top:30px}
+a{color:#075eaa;word-break:break-all}.media{max-width:100%;max-height:360px;border-radius:10px;margin:8px 0}.status{padding:10px;border-radius:8px;background:#fff7d6;color:#674d00;margin:10px 0}
+hr{border:0;border-top:1px solid #dbeafe;margin:16px 0}
 </style>
+<!-- Firebase SDK: Firebase Console में Web App बनाकर नीचे firebaseConfig भरें -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 </head>
 <body>
-
-<header>
- <div style="font-size:38px">🌊</div>
- <h1>ज्ञान सागर</h1>
- <p>शिक्षा का महासागर – ज्ञान सबके लिए</p>
- <p>निर्माता: आरिफ आलम</p>
-</header>
-
+<header><div style="font-size:38px">🌊</div><h1>ज्ञान सागर</h1>
+<p>शिक्षा का महासागर – ज्ञान सबके लिए</p><p>निर्माता: आरिफ आलम</p></header>
 <nav>
- <button onclick="home()">होम</button>
- <button onclick="showAdmin()">Admin Panel</button>
- <button onclick="showAll()">सभी सामग्री</button>
+<button onclick="home()">होम</button><button onclick="showLive()">🔴 लाइव क्लास</button>
+<button onclick="showAdmin()">Admin Panel</button><button onclick="showAll()">सभी सामग्री</button>
 </nav>
-
 <main class="container">
-
+<div id="connectionNotice" class="status">ऑनलाइन सामग्री चालू करने के लिए Firebase सेटअप आवश्यक है।</div>
 <section id="homePage">
- <div class="welcome">
-  <h2>ज्ञान सागर में आपका स्वागत है!</h2>
-  <p>स्कूल, कॉलेज और सरकारी परीक्षाओं की पढ़ाई एक ही जगह।</p>
- </div>
-
- <h2>📚 स्कूल शिक्षा</h2>
- <div class="grid" id="classGrid"></div>
-
- <h2>🎯 सरकारी परीक्षाएँ</h2>
- <div class="grid" id="examGrid"></div>
-
- <h2>🎓 उच्च एवं तकनीकी शिक्षा</h2>
- <div class="grid" id="higherGrid"></div>
+<div class="welcome"><h2>ज्ञान सागर में आपका स्वागत है!</h2><p>स्कूल, कॉलेज, तकनीकी शिक्षा और सरकारी परीक्षाओं की पढ़ाई एक ही जगह।</p></div>
+<h2>📚 स्कूल शिक्षा</h2><div class="grid" id="classGrid"></div>
+<h2>🎯 सरकारी परीक्षाएँ</h2><div class="grid" id="examGrid"></div>
+<h2>🎓 उच्च एवं तकनीकी शिक्षा</h2><div class="grid" id="higherGrid"></div>
+<h2>🌟 विशेष ज्ञान</h2><div class="grid" id="specialGrid"></div>
 </section>
-
 <section id="studyPage" class="hidden">
- <button class="back" onclick="home()">← होम</button>
- <button class="back" id="backButton" onclick="goBack()">← पीछे</button>
- <h2 id="pageTitle"></h2>
- <div id="studyList"></div>
+<button class="back" onclick="home()">← होम</button><button class="back" id="backButton" onclick="goBack()">← पीछे</button>
+<h2 id="pageTitle"></h2><div id="studyList"></div>
 </section>
-
+<section id="livePage" class="hidden">
+<button class="back" onclick="home()">← होम</button><h2>🔴 लाइव क्लास</h2><div id="liveList"></div>
+</section>
 <section id="adminPage" class="hidden">
- <button class="back" onclick="home()">← होम</button>
-
- <div class="panel">
-  <h2>🔐 Admin Panel</h2>
-  <label>Admin PIN</label>
-  <input id="adminPin" type="password" placeholder="PIN डालें">
-  <button onclick="login()">लॉगिन</button>
-  <p id="loginMessage"></p>
- </div>
-
- <div id="adminTools" class="hidden">
-  <div class="panel">
-   <h2>➕ नई सामग्री जोड़ें</h2>
-
-   <label>विभाग चुनें</label>
-   <select id="category">
-    <option>कक्षा 6</option><option>कक्षा 7</option>
-    <option>कक्षा 8</option><option>कक्षा 9</option>
-    <option>कक्षा 10</option><option>कक्षा 11</option>
-    <option>कक्षा 12</option>
-    <option>SSC</option><option>UPSC</option>
-    <option>रेलवे (RRB)</option><option>पुलिस</option>
-    <option>NDA</option><option>अग्निवीर</option>
-    <option>पॉलिटेक्निक</option>
-    <option>BA</option><option>BSc</option><option>MSc</option>
-   </select>
-
-   <label>शाखा का नाम</label>
-   <select id="branch">
-    <option value="">शाखा नहीं</option>
-    <option>Electrical</option>
-    <option>Mechanical</option>
-    <option>Civil</option>
-    <option>Computer Science</option>
-   </select>
-
-   <label>सेमेस्टर (वैकल्पिक)</label>
-   <select id="semester">
-    <option value="">सेमेस्टर नहीं</option>
-    <option>प्रथम सेमेस्टर</option>
-    <option>द्वितीय सेमेस्टर</option>
-    <option>तृतीय सेमेस्टर</option>
-    <option>चतुर्थ सेमेस्टर</option>
-    <option>पंचम सेमेस्टर</option>
-    <option>षष्ठम सेमेस्टर</option>
-   </select>
-
-   <label>विषय का नाम</label>
-   <input id="subject" placeholder="जैसे Applied Mathematics">
-
-   <label>अध्याय का नाम</label>
-   <input id="chapter" placeholder="जैसे त्रिकोणमिति">
-
-   <label>नोट्स / पाठ</label>
-   <textarea id="notes" placeholder="यहाँ अध्याय की पूरी सामग्री लिखें"></textarea>
-
-   <label>PDF या वीडियो लिंक (वैकल्पिक)</label>
-   <input id="link" type="url" placeholder="https://...">
-
-   <button class="green" onclick="addContent()">सामग्री सेव करें</button>
-   <p id="saveMessage"></p>
-  </div>
-
-  <div class="panel">
-   <h2>जोड़ी गई सामग्री</h2>
-   <div id="adminList"></div>
-  </div>
- </div>
+<button class="back" onclick="home()">← होम</button>
+<div class="panel"><h2>🔐 Admin Panel</h2>
+<p class="small">एडमिन लॉगिन Firebase Authentication से होगा। पहले Firebase में Admin ईमेल/पासवर्ड अकाउंट बनाएँ।</p>
+<label>Admin ईमेल</label><input id="adminEmail" type="email" placeholder="आपका एडमिन ईमेल">
+<label>पासवर्ड</label><input id="adminPassword" type="password" placeholder="पासवर्ड">
+<button onclick="login()">लॉगिन</button><button class="danger" onclick="logout()">लॉगआउट</button><p id="loginMessage"></p>
+</div>
+<div id="adminTools" class="hidden">
+<div class="panel"><h2>➕ नई सामग्री जोड़ें</h2>
+<label>सामग्री का प्रकार</label><select id="kind" onchange="toggleLiveFields()">
+<option value="study">पाठ / अध्याय</option><option value="biography">महापुरुष एवं विचारक</option><option value="live">लाइव क्लास</option>
+</select>
+<div id="studyFields">
+<label>विभाग चुनें</label><select id="category">
+<option>कक्षा 6</option><option>कक्षा 7</option><option>कक्षा 8</option><option>कक्षा 9</option><option>कक्षा 10</option><option>कक्षा 11</option><option>कक्षा 12</option>
+<option>SSC</option><option>UPSC</option><option>रेलवे (RRB)</option><option>पुलिस</option><option>NDA</option><option>अग्निवीर</option>
+<option>पॉलिटेक्निक</option><option>BA</option><option>BSc</option><option>MA</option><option>MSc</option>
+</select>
+<label>शाखा (पॉलिटेक्निक के लिए)</label><select id="branch"><option value="">लागू नहीं</option><option>Electrical</option><option>Mechanical</option><option>Civil</option><option>Computer Science</option>
+<option>Electronics</option><option>Automobile</option></select>
+<label>सेमेस्टर</label><select id="semester"><option value="">लागू नहीं</option><option>प्रथम सेमेस्टर</option><option>द्वितीय सेमेस्टर</option><option>तृतीय सेमेस्टर</option><option>चतुर्थ सेमेस्टर</option><option>पंचम सेमेस्टर</option><option>षष्ठम सेमेस्टर</option></select>
+<label>विषय का नाम</label><input id="subject" placeholder="जैसे विज्ञान / Applied Mathematics">
+<label>अध्याय का नाम</label><input id="chapter" placeholder="अध्याय का नाम">
+<label>नोट्स / पाठ</label><textarea id="notes" placeholder="यहाँ सामग्री लिखें"></textarea>
+<label>चित्र अपलोड करें (वैकल्पिक)</label><input id="imageFile" type="file" accept="image/*">
+<label>PDF अपलोड करें (वैकल्पिक)</label><input id="pdfFile" type="file" accept="application/pdf">
+<label>बाहरी PDF / वीडियो लिंक (वैकल्पिक)</label><input id="link" type="url" placeholder="https://...">
+</div>
+<div id="bioFields" class="hidden">
+<label>व्यक्ति / विचारक का नाम</label><input id="personName" placeholder="नाम">
+<label>परिचय / क्षेत्र</label><input id="personField" placeholder="जैसे वैज्ञानिक, दार्शनिक, लेखक">
+<label>जीवन परिचय</label><textarea id="personBio" placeholder="जीवन परिचय लिखें"></textarea>
+<label>प्रमुख विचार / योगदान</label><textarea id="personIdeas" placeholder="विचार और योगदान"></textarea>
+<label>फोटो अपलोड करें</label><input id="personImage" type="file" accept="image/*">
+</div>
+<div id="liveFields" class="hidden">
+<label>क्लास का शीर्षक</label><input id="liveTitle" placeholder="जैसे कक्षा 10 विज्ञान – प्रकाश">
+<label>शिक्षक का नाम</label><input id="teacher" placeholder="शिक्षक का नाम">
+<label>कक्षा / कोर्स</label><input id="liveCourse" placeholder="जैसे कक्षा 10 / पॉलिटेक्निक">
+<label>तारीख और समय</label><input id="liveTime" type="datetime-local">
+<label>लाइव वीडियो लिंक (YouTube Live आदि)</label><input id="liveUrl" type="url" placeholder="https://...">
+<label>क्लास का विवरण</label><textarea id="liveDescription"></textarea>
+</div>
+<button class="green" onclick="addContent()">सेव करें</button><p id="saveMessage"></p>
+</div>
+<div class="panel"><h2>जोड़ी गई सामग्री</h2><div id="adminList"></div></div>
+</div>
 </section>
-
 </main>
-
-<footer>
- <h3>ज्ञान सागर</h3>
- <p>निर्माता: आरिफ आलम</p>
- <p>ज्ञान बाँटें, भविष्य सँवारें।</p>
-</footer>
-
+<footer><h3>ज्ञान सागर</h3><p>निर्माता: आरिफ आलम</p><p>ज्ञान बाँटें, भविष्य सँवारें।</p></footer>
 <script>
-let data=JSON.parse(localStorage.getItem("gyaanData")||"[]");
+// 1) Firebase Console > Project settings > Your apps > Web app से config लेकर यहाँ भरें।
+const firebaseConfig = {
+  apiKey: "अपनी_API_KEY_यहाँ_भरें",
+  authDomain: "अपना-project.firebaseapp.com",
+  projectId: "अपना-project-id",
+  storageBucket: "अपना-project.appspot.com",
+  messagingSenderId: "अपना_sender_id",
+  appId: "अपना_app_id"
+};
+let db=null, auth=null, storage=null, firebaseReady=false, data=[];
+try {
+ if(firebaseConfig.apiKey !== "अपनी_API_KEY_यहाँ_भरें") {
+  firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.firestore(); storage=firebase.storage(); firebaseReady=true;
+  document.getElementById("connectionNotice").textContent="Firebase जुड़ गया है। सामग्री ऑनलाइन लोड होगी।";
+ } else { document.getElementById("connectionNotice").textContent="Firebase सेटअप बाकी है। अभी यह डेमो मोड में चलेगा; अलग-अलग मोबाइल पर सामग्री साझा नहीं होगी।"; }
+} catch(e){console.error(e);}
 
-const classes=[
- ["कक्षा 6","📘"],["कक्षा 7","📗"],["कक्षा 8","📙"],
- ["कक्षा 9","📕"],["कक्षा 10","📒"],["कक्षा 11","📚"],["कक्षा 12","🎓"]
-];
-const exams=[
- ["SSC","📝"],["UPSC","🏛️"],["रेलवे (RRB)","🚆"],
- ["पुलिस","👮"],["NDA","✈️"],["अग्निवीर","🪖"]
-];
-const higher=[
- ["पॉलिटेक्निक","⚡"],["BA","📖"],["BSc","🔬"],["MSc","🎓"]
-];
-
-const branches=[
- ["Electrical","⚡"],["Mechanical","⚙️"],
- ["Civil","🏗️"],["Computer Science","💻"]
-];
-
-const electricalSubjects=[
- "Applied Mathematics",
- "Applied Physics",
- "Applied Chemistry",
- "Engineering Graphics",
- "Communication Skills"
-];
-
-let currentCategory="";
-let currentBranch="";
-let currentSubject="";
-let currentItems=[];
-let currentLevel="";
-
-function makeCards(list,id,action){
- document.getElementById(id).innerHTML=list.map((x,i)=>
- `<div class="card" onclick="${action}('${x[0]}')">
- <div class="emoji">${x[1]}</div>
- <h3>${x[0]}</h3><p>खोलने के लिए दबाएँ</p>
- </div>`).join("");
-}
-makeCards(classes,"classGrid","openCategory");
-makeCards(exams,"examGrid","openCategory");
-makeCards(higher,"higherGrid","openCategory");
-
-function hidePages(){
- ["homePage","studyPage","adminPage"].forEach(id=>
- document.getElementById(id).classList.add("hidden"));
-}
-function home(){
- hidePages();
- document.getElementById("homePage").classList.remove("hidden");
- currentLevel="";
-}
-function openCategory(name){
- if(name==="पॉलिटेक्निक"){
-  currentCategory=name;
-  showBranches();
- }else{
-  currentCategory=name;
-  currentLevel="category";
-  showStudyPage(name, data.filter(x=>x.category===name));
- }
-}
-function showStudyPage(title,items){
- hidePages();
- document.getElementById("studyPage").classList.remove("hidden");
- document.getElementById("pageTitle").textContent=title;
- const area=document.getElementById("studyList");
- if(!items.length){
-  area.innerHTML="<div class='panel'>अभी सामग्री नहीं जोड़ी गई है। सामग्री Admin Panel से जोड़ें।</div>";
-  return;
- }
- area.innerHTML=items.map(x=>`
- <div class="item">
- <h3>${safe(x.subject)}</h3>
- <p>${safe(x.branch||"")} ${safe(x.semester||"")}</p>
- <h4>${safe(x.chapter)}</h4>
- <p style="white-space:pre-wrap">${safe(x.notes)}</p>
- ${x.link?`<p><a href="${safe(x.link)}" target="_blank" rel="noopener">📄 सामग्री खोलें</a></p>`:""}
- </div>`).join("");
-}
-function showBranches(){
- currentLevel="branches";
- hidePages();
- document.getElementById("studyPage").classList.remove("hidden");
- document.getElementById("pageTitle").textContent="पॉलिटेक्निक – शाखाएँ";
- document.getElementById("studyList").innerHTML=
- `<div class="grid">`+branches.map((b,i)=>`
- <div class="card" onclick="openBranch(${i})">
- <div class="emoji">${b[1]}</div>
- <h3>${b[0]}</h3><p>शाखा खोलें</p>
- </div>`).join("")+`</div>`;
-}
-function openBranch(index){
- currentBranch=branches[index][0];
- currentLevel="subjects";
- hidePages();
- document.getElementById("studyPage").classList.remove("hidden");
- document.getElementById("pageTitle").textContent=currentBranch+" – विषय";
- let subjects=data.filter(x=>x.category==="पॉलिटेक्निक" && normalizeBranch(x.branch)===currentBranch).map(x=>x.subject);
- if(currentBranch==="Electrical") subjects=electricalSubjects.concat(subjects);
- subjects=[...new Set(subjects.filter(Boolean))];
- if(!subjects.length){
-  document.getElementById("studyList").innerHTML=
-  "<div class='panel'>इस शाखा में अभी विषय नहीं जोड़े गए हैं। Admin Panel से विषय जोड़ें।</div>";
-  return;
- }
- document.getElementById("studyList").innerHTML=
- `<div class="grid">`+subjects.map((s,i)=>`
- <div class="card" onclick="openSubject(${i})">
- <div class="emoji">📘</div><h3>${safe(s)}</h3>
- <p>विषय खोलें</p></div>`).join("")+`</div>`;
- currentItems=subjects;
-}
-function openSubject(index){
- currentSubject=currentItems[index];
- currentLevel="chapters";
- hidePages();
- document.getElementById("studyPage").classList.remove("hidden");
- document.getElementById("pageTitle").textContent=currentSubject+" – अध्याय";
- let chapters=data.filter(x=>
- x.category==="पॉलिटेक्निक" &&
- normalizeBranch(x.branch)===currentBranch &&
- x.subject===currentSubject
- );
- currentItems=chapters;
- if(!chapters.length){
-  document.getElementById("studyList").innerHTML=
-  "<div class='panel'>इस विषय में अभी अध्याय नहीं जोड़े गए हैं। Admin Panel से अध्याय जोड़ें।</div>";
-  return;
- }
- document.getElementById("studyList").innerHTML=
- chapters.map((x,i)=>`
- <div class="card" onclick="openChapter(${i})">
- <div class="emoji">📖</div>
- <h3>${safe(x.chapter)}</h3>
- <p>अध्याय पढ़ें</p></div>`).join("");
-}
-function openChapter(index){
- const x=currentItems[index];
- currentLevel="chapter";
- hidePages();
- document.getElementById("studyPage").classList.remove("hidden");
- document.getElementById("pageTitle").textContent=x.chapter;
- document.getElementById("studyList").innerHTML=`
- <div class="panel">
- <p><b>शाखा:</b> ${safe(x.branch)}</p>
- <p><b>विषय:</b> ${safe(x.subject)}</p>
- <h3>${safe(x.chapter)}</h3>
- <p style="white-space:pre-wrap">${safe(x.notes)}</p>
- ${x.link?`<p><a href="${safe(x.link)}" target="_blank" rel="noopener">📄 PDF / वीडियो खोलें</a></p>`:""}
- </div>`;
-}
-function goBack(){
- if(currentLevel==="chapter") openSubjectAgain();
- else if(currentLevel==="chapters") openBranchAgain();
- else if(currentLevel==="subjects") showBranches();
- else home();
-}
-function openSubjectAgain(){
- let subjects=data.filter(x=>x.category==="पॉलिटेक्निक" && normalizeBranch(x.branch)===currentBranch).map(x=>x.subject);
- if(currentBranch==="Electrical") subjects=electricalSubjects.concat(subjects);
- currentItems=[...new Set(subjects.filter(Boolean))];
- openSubject(currentItems.indexOf(currentSubject));
-}
-function openBranchAgain(){
- const index=branches.findIndex(x=>x[0]===currentBranch);
- openBranch(index);
-}
-function normalizeBranch(value){
- return String(value||"").split(",")[0].trim();
-}
-function showAdmin(){
- hidePages();
- document.getElementById("adminPage").classList.remove("hidden");
-}
-function login(){
- if(document.getElementById("adminPin").value==="1234"){
-  document.getElementById("adminTools").classList.remove("hidden");
-  document.getElementById("loginMessage").textContent="लॉगिन सफल!";
-  renderAdmin();
- }else{
-  document.getElementById("loginMessage").textContent="PIN गलत है।";
- }
-}
-function addContent(){
- const entry={
-  category:document.getElementById("category").value,
-  branch:document.getElementById("branch").value,
-  semester:document.getElementById("semester").value,
-  subject:document.getElementById("subject").value.trim(),
-  chapter:document.getElementById("chapter").value.trim(),
-  notes:document.getElementById("notes").value.trim(),
-  link:document.getElementById("link").value.trim()
- };
- if(!entry.subject||!entry.chapter){
-  alert("विषय और अध्याय का नाम भरना जरूरी है।");
-  return;
- }
- data.push(entry);
- localStorage.setItem("gyaanData",JSON.stringify(data));
- ["subject","chapter","notes","link"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("saveMessage").textContent="सामग्री जुड़ गई!";
- renderAdmin();
-}
-function renderAdmin(){
- const area=document.getElementById("adminList");
- if(!data.length){area.innerHTML="अभी सामग्री नहीं है।";return;}
- area.innerHTML=data.map((x,i)=>`
- <div class="item">
- <b>${safe(x.category)} – ${safe(x.branch)}</b>
- <p>${safe(x.subject)} – ${safe(x.chapter)}</p>
- <button class="danger" onclick="deleteContent(${i})">हटाएँ</button>
- </div>`).join("");
-}
-function deleteContent(i){
- if(confirm("क्या यह सामग्री हटानी है?")){
-  data.splice(i,1);
-  localStorage.setItem("gyaanData",JSON.stringify(data));
-  renderAdmin();
- }
-}
-function showAll(){
- showStudyPage("सभी सामग्री",data);
-}
-function safe(value){
- return String(value||"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
+const classes=[["कक्षा 6","📘"],["कक्षा 7","📗"],["कक्षा 8","📙"],["कक्षा 9","📕"],["कक्षा 10","📒"],["कक्षा 11","📚"],["कक्षा 12","🎓"]];
+const exams=[["SSC","📝"],["UPSC","🏛️"],["रेलवे (RRB)","🚆"],["पुलिस","👮"],["NDA","✈️"],["अग्निवीर","🪖"]];
+const higher=[["पॉलिटेक्निक","⚡"],["BA","📖"],["BSc","🔬"],["MA","📚"],["MSc","🎓"]];
+const special=[["महापुरुष एवं विचारक","🌟"]];
+let currentCategory="", currentBranch="", currentSubject="", currentItems=[], currentLevel="";
+function makeCards(list,id,action){document.getElementById(id).innerHTML=list.map(x=>`<div class="card" onclick="${action}('${x[0]}')"><div class="emoji">${x[1]}</div><h3>${x[0]}</h3><p>खोलने के लिए दबाएँ</p></div>`).join("");}
+makeCards(classes,"classGrid","openCategory");makeCards(exams,"examGrid","openCategory");makeCards(higher,"higherGrid","openCategory");makeCards(special,"specialGrid","openCategory");
+function hidePages(){["homePage","studyPage","adminPage","livePage"].forEach(id=>document.getElementById(id).classList.add("hidden"));}
+function home(){hidePages();document.getElementById("homePage").classList.remove("hidden");currentLevel="";}
+function safe(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openCategory(name){currentCategory=name;currentLevel="category";if(name==="पॉलिटेक्निक"){showBranches();return;}showStudyPage(name,data.filter(x=>x.category===name || (name==="महापुरुष एवं विचारक" && x.type==="biography")));}
+function showStudyPage(title,items){hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent=title;const area=document.getElementById("studyList");
+if(!items.length){area.innerHTML="<div class='panel'>अभी सामग्री नहीं जोड़ी गई है। Admin Panel से सामग्री जोड़ें।</div>";return;}
+area.innerHTML=items.map((x,i)=>`<div class="item"><h3>${safe(x.type==="biography"?x.personName:x.subject)}</h3><p>${safe(x.branch||"")} ${safe(x.semester||"")}</p><h4>${safe(x.type==="biography"?x.personField:x.chapter)}</h4>${x.imageUrl?`<img class="media" src="${safe(x.imageUrl)}" alt="अध्याय का चित्र">`:""}<p style="white-space:pre-wrap">${safe(x.type==="biography"?x.personBio:x.notes)}</p>${x.personIdeas?`<h4>विचार एवं योगदान</h4><p style="white-space:pre-wrap">${safe(x.personIdeas)}</p>`:""}${x.pdfUrl?`<p><a href="${safe(x.pdfUrl)}" target="_blank" rel="noopener">📄 PDF खोलें / डाउनलोड करें</a></p>`:""}${x.link?`<p><a href="${safe(x.link)}" target="_blank" rel="noopener">🔗 अतिरिक्त सामग्री खोलें</a></p>`:""}</div>`).join("");}
+const branches=[["Electrical","⚡"],["Mechanical","⚙️"],["Civil","🏗️"],["Computer Science","💻"],["Electronics","🔌"],["Automobile","🚗"]];
+function showBranches(){currentLevel="branches";hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent="पॉलिटेक्निक – शाखाएँ";document.getElementById("studyList").innerHTML='<div class="grid">'+branches.map((b,i)=>`<div class="card" onclick="openBranch(${i})"><div class="emoji">${b[1]}</div><h3>${b[0]}</h3></div>`).join("")+'</div>';}
+function openBranch(i){currentBranch=branches[i][0];currentLevel="subjects";let subjects=[...new Set(data.filter(x=>x.category==="पॉलिटेक्निक"&&x.branch===currentBranch).map(x=>x.subject).filter(Boolean))];hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent=currentBranch+" – विषय";document.getElementById("studyList").innerHTML=subjects.length?'<div class="grid">'+subjects.map((s,j)=>`<div class="card" onclick="openSubject(${j})"><div class="emoji">📘</div><h3>${safe(s)}</h3></div>`).join("")+'</div>':"<div class='panel'>इस शाखा में अभी विषय नहीं जोड़े गए हैं।</div>";currentItems=subjects;}
+function openSubject(i){currentSubject=currentItems[i];currentLevel="chapters";let items=data.filter(x=>x.category==="पॉलिटेक्निक"&&x.branch===currentBranch&&x.subject===currentSubject);currentItems=items;hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent=currentSubject+" – अध्याय";document.getElementById("studyList").innerHTML=items.length?items.map((x,j)=>`<div class="card" onclick="openChapter(${j})"><div class="emoji">📖</div><h3>${safe(x.chapter)}</h3><p>${safe(x.semester)}</p></div>`).join(""):"<div class='panel'>इस विषय में अध्याय नहीं हैं।</div>";}
+function openChapter(i){let x=currentItems[i];currentLevel="chapter";showStudyPage(x.chapter,[x]);}
+function goBack(){if(currentLevel==="chapter")reopenChapters();else if(currentLevel==="chapters")openBranch(branches.findIndex(x=>x[0]===currentBranch));else if(currentLevel==="subjects")showBranches();else home();}
+function reopenChapters(){let items=data.filter(x=>x.category==="पॉलिटेक्निक"&&x.branch===currentBranch&&x.subject===currentSubject);currentItems=items;currentLevel="chapters";hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent=currentSubject+" – अध्याय";document.getElementById("studyList").innerHTML=items.length?items.map((x,j)=>`<div class="card" onclick="openChapter(${j})"><div class="emoji">📖</div><h3>${safe(x.chapter)}</h3><p>${safe(x.semester)}</p></div>`).join(""):"<div class='panel'>इस विषय में अध्याय नहीं हैं।</div>";}
+function showLive(){hidePages();document.getElementById("livePage").classList.remove("hidden");let lives=data.filter(x=>x.type==="live");document.getElementById("liveList").innerHTML=lives.length?lives.map(x=>`<div class="item"><h3>🔴 ${safe(x.liveTitle)}</h3><p>शिक्षक: ${safe(x.teacher)} | ${safe(x.liveCourse)}</p><p>${safe(x.liveTime||"समय घोषित नहीं")}</p><p>${safe(x.liveDescription)}</p><p><a href="${safe(x.liveUrl)}" target="_blank" rel="noopener">लाइव क्लास में जाएँ</a></p></div>`).join(""):"<div class='panel'>अभी कोई लाइव क्लास निर्धारित नहीं है।</div>";}
+function showAdmin(){hidePages();document.getElementById("adminPage").classList.remove("hidden");}
+function toggleLiveFields(){let k=document.getElementById("kind").value;document.getElementById("studyFields").classList.toggle("hidden",k!=="study");document.getElementById("bioFields").classList.toggle("hidden",k!=="biography");document.getElementById("liveFields").classList.toggle("hidden",k!=="live");}
+async function login(){if(!firebaseReady){document.getElementById("loginMessage").textContent="पहले Firebase सेटअप करें।";return;}try{await auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);document.getElementById("adminTools").classList.remove("hidden");document.getElementById("loginMessage").textContent="लॉगिन सफल!";renderAdmin();}catch(e){document.getElementById("loginMessage").textContent="लॉगिन नहीं हुआ: "+e.message;}}
+async function logout(){if(auth)await auth.signOut();document.getElementById("adminTools").classList.add("hidden");document.getElementById("loginMessage").textContent="लॉगआउट हो गया।";}
+async function uploadFile(file,folder){if(!file)return "";if(!firebaseReady)throw new Error("PDF/फोटो अपलोड के लिए Firebase Storage सेटअप करें।");let ref=storage.ref().child(folder+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_"));let snap=await ref.put(file);return await snap.ref.getDownloadURL();}
+async function addContent(){if(!firebaseReady){alert("ऑनलाइन सेव करने से पहले Firebase सेटअप करना होगा।");return;}if(!auth.currentUser){alert("पहले Admin लॉगिन करें।");return;}
+let k=document.getElementById("kind").value, entry={type:k,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+try{
+if(k==="study"){entry.category=document.getElementById("category").value;entry.branch=document.getElementById("branch").value;entry.semester=document.getElementById("semester").value;entry.subject=document.getElementById("subject").value.trim();entry.chapter=document.getElementById("chapter").value.trim();entry.notes=document.getElementById("notes").value.trim();entry.link=document.getElementById("link").value.trim();if(!entry.subject||!entry.chapter){alert("विषय और अध्याय का नाम भरें।");return;}entry.imageUrl=await uploadFile(document.getElementById("imageFile").files[0],"images");entry.pdfUrl=await uploadFile(document.getElementById("pdfFile").files[0],"pdfs");}
+if(k==="biography"){entry.category="महापुरुष एवं विचारक";entry.personName=document.getElementById("personName").value.trim();entry.personField=document.getElementById("personField").value.trim();entry.personBio=document.getElementById("personBio").value.trim();entry.personIdeas=document.getElementById("personIdeas").value.trim();if(!entry.personName){alert("नाम लिखें।");return;}entry.imageUrl=await uploadFile(document.getElementById("personImage").files[0],"people");}
+if(k==="live"){entry.liveTitle=document.getElementById("liveTitle").value.trim();entry.teacher=document.getElementById("teacher").value.trim();entry.liveCourse=document.getElementById("liveCourse").value.trim();entry.liveTime=document.getElementById("liveTime").value;entry.liveUrl=document.getElementById("liveUrl").value.trim();entry.liveDescription=document.getElementById("liveDescription").value.trim();if(!entry.liveTitle||!entry.liveUrl){alert("क्लास का शीर्षक और लाइव लिंक जरूरी है।");return;}}
+await db.collection("content").add(entry);document.getElementById("saveMessage").textContent="सामग्री ऑनलाइन सेव हो गई।";await loadData();renderAdmin();
+}catch(e){alert("सेव नहीं हुआ: "+e.message);}}
+async function loadData(){if(!firebaseReady)return;try{let snap=await db.collection("content").orderBy("createdAt","desc").get();data=snap.docs.map(d=>({id:d.id,...d.data()}));}catch(e){console.error(e);document.getElementById("connectionNotice").textContent="डेटा लोड नहीं हुआ। Firebase Rules और Firestore सेटिंग जाँचें।";}}
+function renderAdmin(){let area=document.getElementById("adminList");if(!data.length){area.innerHTML="अभी सामग्री नहीं है।";return;}area.innerHTML=data.map(x=>`<div class="item"><b>${safe(x.category||x.type)} – ${safe(x.subject||x.personName||x.liveTitle)}</b><p>${safe(x.chapter||x.personField||x.teacher||"")}</p><button class="danger" onclick="deleteContent('${x.id}')">हटाएँ</button></div>`).join("");}
+async function deleteContent(id){if(!confirm("क्या यह सामग्री हटानी है?"))return;try{await db.collection("content").doc(id).delete();await loadData();renderAdmin();}catch(e){alert("हटाया नहीं जा सका: "+e.message);}}
+function showAll(){showStudyPage("सभी सामग्री",data.filter(x=>x.type!=="live"));}
+async function startApp(){if(firebaseReady)await loadData();}
+startApp();
 </script>
-</body>
-</html>
+</body></html>
