@@ -4,79 +4,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ज्ञान सागर | शिक्षा का महासागर</title>
-
+<title>ज्ञान सागर | आरिफ आलम</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#f2f6ff;color:#172554;
-}
-header{
- background:linear-gradient(120deg,#102c70,#087eaa);
- color:white;padding:25px 15px;text-align:center;
-}
-header h1{font-size:32px;margin:5px}
-header p{margin:7px;font-size:14px}
-nav{
- display:flex;flex-wrap:wrap;justify-content:center;
- gap:9px;background:#fff;padding:12px;
- position:sticky;top:0;z-index:5;
- box-shadow:0 2px 8px #0001;
-}
-button{
- border:0;border-radius:9px;padding:11px 15px;
- background:#1263a5;color:white;font-weight:bold;
- cursor:pointer;
-}
-button:hover{opacity:.88}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
+header{background:linear-gradient(120deg,#102c70,#087eaa);color:white;text-align:center;padding:24px 12px}
+header h1{font-size:32px;margin:8px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+button{border:0;border-radius:9px;padding:11px 15px;background:#1263a5;color:white;font-weight:bold;cursor:pointer}
 nav button{background:#e7f1ff;color:#124477}
-.container{max-width:1050px;margin:auto;padding:17px}
-.welcome{
- background:white;border-radius:16px;padding:23px;
- text-align:center;box-shadow:0 3px 12px #0001;
-}
+.container{max-width:1000px;margin:auto;padding:16px}
+.panel,.welcome{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 9px #0001}
 h2{color:#104c83}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:13px;margin-top:15px;
-}
-.card{
- background:white;border-radius:13px;padding:19px 12px;
- text-align:center;box-shadow:0 2px 9px #0001;
- cursor:pointer;border:1px solid #e2eaf5;
-}
-.card .emoji{font-size:30px}
-.card h3{font-size:16px;margin:9px 0 3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:15px 0}
+.card{background:white;border:1px solid #dce7f5;border-radius:13px;padding:18px 10px;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0001}
+.card:active{background:#e8f2ff}
+.emoji{font-size:30px}
+.card h3{font-size:16px;margin:9px 0 4px}
 .card p{font-size:12px;color:#64748b;margin:4px}
-.panel{
- background:white;padding:19px;border-radius:14px;
- margin:15px 0;box-shadow:0 2px 9px #0001;
-}
-input,select,textarea{
- width:100%;padding:12px;margin:7px 0 13px;
- border:1px solid #cbd5e1;border-radius:8px;
- font-size:15px;background:white;
-}
-textarea{min-height:100px;resize:vertical}
+.item{background:#f5f8ff;padding:14px;border-radius:10px;margin:10px 0;border:1px solid #dbeafe}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+textarea{min-height:110px}
 label{font-weight:bold;font-size:14px}
-.item{
- background:#f5f8ff;padding:13px;border-radius:9px;
- margin:9px 0;border:1px solid #dbeafe;
-}
-.item a{color:#075eaa;word-break:break-all}
 .hidden{display:none}
 .back{background:#475569;margin-bottom:12px}
-.danger{background:#b42318}
 .green{background:#15803d}
+.danger{background:#b42318}
 .small{font-size:12px;color:#64748b}
-footer{
- background:#102c70;color:white;text-align:center;
- padding:22px;margin-top:30px;
-}
+footer{background:#102c70;color:white;text-align:center;padding:22px;margin-top:30px}
+a{color:#075eaa;word-break:break-all}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -96,8 +54,8 @@ footer{
 
 <section id="homePage">
  <div class="welcome">
-  <h2>आपका ज्ञान सागर में स्वागत है!</h2>
-  <p>स्कूल से लेकर प्रतियोगी परीक्षाओं तक पढ़ाई की सामग्री एक ही जगह।</p>
+  <h2>ज्ञान सागर में आपका स्वागत है!</h2>
+  <p>स्कूल, कॉलेज और सरकारी परीक्षाओं की पढ़ाई एक ही जगह।</p>
  </div>
 
  <h2>📚 स्कूल शिक्षा</h2>
@@ -108,31 +66,22 @@ footer{
 
  <h2>🎓 उच्च एवं तकनीकी शिक्षा</h2>
  <div class="grid" id="higherGrid"></div>
-
- <h2>📖 अन्य सुविधाएँ</h2>
- <div class="grid">
-  <div class="card" onclick="showAll()">
-   <div class="emoji">📚</div><h3>सभी नोट्स</h3>
-  </div>
-  <div class="card" onclick="showAll()">
-   <div class="emoji">📄</div><h3>PDF लाइब्रेरी</h3>
-  </div>
- </div>
 </section>
 
-<section id="contentPage" class="hidden">
- <button class="back" onclick="home()">← वापस जाएँ</button>
- <h2 id="contentTitle">पढ़ाई की सामग्री</h2>
- <div id="contentList"></div>
+<section id="studyPage" class="hidden">
+ <button class="back" onclick="home()">← होम</button>
+ <button class="back" id="backButton" onclick="goBack()">← पीछे</button>
+ <h2 id="pageTitle"></h2>
+ <div id="studyList"></div>
 </section>
 
 <section id="adminPage" class="hidden">
- <button class="back" onclick="home()">← होम पर जाएँ</button>
+ <button class="back" onclick="home()">← होम</button>
+
  <div class="panel">
   <h2>🔐 Admin Panel</h2>
-  <p class="small">यह शुरुआती स्थानीय डेमो पैनल है। इसमें पासवर्ड सुरक्षा ऑनलाइन स्तर की नहीं है।</p>
-  <label>Admin PIN डालें</label>
-  <input id="adminPin" type="password" placeholder="PIN">
+  <label>Admin PIN</label>
+  <input id="adminPin" type="password" placeholder="PIN डालें">
   <button onclick="login()">लॉगिन</button>
   <p id="loginMessage"></p>
  </div>
@@ -141,7 +90,7 @@ footer{
   <div class="panel">
    <h2>➕ नई सामग्री जोड़ें</h2>
 
-   <label>शिक्षा विभाग चुनें</label>
+   <label>विभाग चुनें</label>
    <select id="category">
     <option>कक्षा 6</option><option>कक्षा 7</option>
     <option>कक्षा 8</option><option>कक्षा 9</option>
@@ -154,8 +103,25 @@ footer{
     <option>BA</option><option>BSc</option><option>MSc</option>
    </select>
 
-   <label>शाखा / सेमेस्टर (यदि लागू हो)</label>
-   <input id="branch" placeholder="जैसे Electrical, प्रथम सेमेस्टर">
+   <label>शाखा का नाम</label>
+   <select id="branch">
+    <option value="">शाखा नहीं</option>
+    <option>Electrical</option>
+    <option>Mechanical</option>
+    <option>Civil</option>
+    <option>Computer Science</option>
+   </select>
+
+   <label>सेमेस्टर (वैकल्पिक)</label>
+   <select id="semester">
+    <option value="">सेमेस्टर नहीं</option>
+    <option>प्रथम सेमेस्टर</option>
+    <option>द्वितीय सेमेस्टर</option>
+    <option>तृतीय सेमेस्टर</option>
+    <option>चतुर्थ सेमेस्टर</option>
+    <option>पंचम सेमेस्टर</option>
+    <option>षष्ठम सेमेस्टर</option>
+   </select>
 
    <label>विषय का नाम</label>
    <input id="subject" placeholder="जैसे Applied Mathematics">
@@ -163,10 +129,10 @@ footer{
    <label>अध्याय का नाम</label>
    <input id="chapter" placeholder="जैसे त्रिकोणमिति">
 
-   <label>नोट्स या पाठ लिखें</label>
-   <textarea id="notes" placeholder="यहाँ पढ़ाई की सामग्री लिखें..."></textarea>
+   <label>नोट्स / पाठ</label>
+   <textarea id="notes" placeholder="यहाँ अध्याय की पूरी सामग्री लिखें"></textarea>
 
-   <label>PDF या वीडियो का लिंक (वैकल्पिक)</label>
+   <label>PDF या वीडियो लिंक (वैकल्पिक)</label>
    <input id="link" type="url" placeholder="https://...">
 
    <button class="green" onclick="addContent()">सामग्री सेव करें</button>
@@ -174,7 +140,7 @@ footer{
   </div>
 
   <div class="panel">
-   <h2>🗂️ जोड़ी गई सामग्री</h2>
+   <h2>जोड़ी गई सामग्री</h2>
    <div id="adminList"></div>
   </div>
  </div>
@@ -189,69 +155,177 @@ footer{
 </footer>
 
 <script>
-const classes = [
- ["कक्षा 6","📘"],["कक्षा 7","📗"],["कक्षा 8","📙"],
- ["कक्षा 9","📕"],["कक्षा 10","📒"],["कक्षा 11","📚"],
- ["कक्षा 12","🎓"]
-];
+let data=JSON.parse(localStorage.getItem("gyaanData")||"[]");
 
-const exams = [
+const classes=[
+ ["कक्षा 6","📘"],["कक्षा 7","📗"],["कक्षा 8","📙"],
+ ["कक्षा 9","📕"],["कक्षा 10","📒"],["कक्षा 11","📚"],["कक्षा 12","🎓"]
+];
+const exams=[
  ["SSC","📝"],["UPSC","🏛️"],["रेलवे (RRB)","🚆"],
  ["पुलिस","👮"],["NDA","✈️"],["अग्निवीर","🪖"]
 ];
-
-const higher = [
+const higher=[
  ["पॉलिटेक्निक","⚡"],["BA","📖"],["BSc","🔬"],["MSc","🎓"]
 ];
 
-let data = JSON.parse(localStorage.getItem("gyaanData") || "[]");
+const branches=[
+ ["Electrical","⚡"],["Mechanical","⚙️"],
+ ["Civil","🏗️"],["Computer Science","💻"]
+];
 
-function makeCards(list,id){
- document.getElementById(id).innerHTML=list.map(x=>
- `<div class="card" onclick="openCategory('${x[0]}')">
- <div class="emoji">${x[1]}</div><h3>${x[0]}</h3>
- <p>खोलने के लिए दबाएँ</p></div>`
- ).join("");
+const electricalSubjects=[
+ "Applied Mathematics",
+ "Applied Physics",
+ "Applied Chemistry",
+ "Engineering Graphics",
+ "Communication Skills"
+];
+
+let currentCategory="";
+let currentBranch="";
+let currentSubject="";
+let currentItems=[];
+let currentLevel="";
+
+function makeCards(list,id,action){
+ document.getElementById(id).innerHTML=list.map((x,i)=>
+ `<div class="card" onclick="${action}('${x[0]}')">
+ <div class="emoji">${x[1]}</div>
+ <h3>${x[0]}</h3><p>खोलने के लिए दबाएँ</p>
+ </div>`).join("");
 }
-makeCards(classes,"classGrid");
-makeCards(exams,"examGrid");
-makeCards(higher,"higherGrid");
+makeCards(classes,"classGrid","openCategory");
+makeCards(exams,"examGrid","openCategory");
+makeCards(higher,"higherGrid","openCategory");
 
 function hidePages(){
- ["homePage","contentPage","adminPage"].forEach(id=>
+ ["homePage","studyPage","adminPage"].forEach(id=>
  document.getElementById(id).classList.add("hidden"));
 }
 function home(){
  hidePages();
  document.getElementById("homePage").classList.remove("hidden");
+ currentLevel="";
 }
 function openCategory(name){
- hidePages();
- document.getElementById("contentPage").classList.remove("hidden");
- document.getElementById("contentTitle").textContent=name;
- renderContent(name);
+ if(name==="पॉलिटेक्निक"){
+  currentCategory=name;
+  showBranches();
+ }else{
+  currentCategory=name;
+  currentLevel="category";
+  showStudyPage(name, data.filter(x=>x.category===name));
+ }
 }
-function showAll(){
+function showStudyPage(title,items){
  hidePages();
- document.getElementById("contentPage").classList.remove("hidden");
- document.getElementById("contentTitle").textContent="सभी सामग्री";
- renderContent("");
-}
-function renderContent(category){
- const list=data.filter(x=>!category || x.category===category);
- const area=document.getElementById("contentList");
- if(!list.length){
-  area.innerHTML="<div class='panel'>अभी इस विभाग में सामग्री नहीं जोड़ी गई है।</div>";
+ document.getElementById("studyPage").classList.remove("hidden");
+ document.getElementById("pageTitle").textContent=title;
+ const area=document.getElementById("studyList");
+ if(!items.length){
+  area.innerHTML="<div class='panel'>अभी सामग्री नहीं जोड़ी गई है। सामग्री Admin Panel से जोड़ें।</div>";
   return;
  }
- area.innerHTML=list.map(x=>`
+ area.innerHTML=items.map(x=>`
  <div class="item">
  <h3>${safe(x.subject)}</h3>
- <p><b>${safe(x.category)}</b> ${x.branch?" | "+safe(x.branch):""}</p>
+ <p>${safe(x.branch||"")} ${safe(x.semester||"")}</p>
  <h4>${safe(x.chapter)}</h4>
  <p style="white-space:pre-wrap">${safe(x.notes)}</p>
  ${x.link?`<p><a href="${safe(x.link)}" target="_blank" rel="noopener">📄 सामग्री खोलें</a></p>`:""}
  </div>`).join("");
+}
+function showBranches(){
+ currentLevel="branches";
+ hidePages();
+ document.getElementById("studyPage").classList.remove("hidden");
+ document.getElementById("pageTitle").textContent="पॉलिटेक्निक – शाखाएँ";
+ document.getElementById("studyList").innerHTML=
+ `<div class="grid">`+branches.map((b,i)=>`
+ <div class="card" onclick="openBranch(${i})">
+ <div class="emoji">${b[1]}</div>
+ <h3>${b[0]}</h3><p>शाखा खोलें</p>
+ </div>`).join("")+`</div>`;
+}
+function openBranch(index){
+ currentBranch=branches[index][0];
+ currentLevel="subjects";
+ hidePages();
+ document.getElementById("studyPage").classList.remove("hidden");
+ document.getElementById("pageTitle").textContent=currentBranch+" – विषय";
+ let subjects=data.filter(x=>x.category==="पॉलिटेक्निक" && normalizeBranch(x.branch)===currentBranch).map(x=>x.subject);
+ if(currentBranch==="Electrical") subjects=electricalSubjects.concat(subjects);
+ subjects=[...new Set(subjects.filter(Boolean))];
+ if(!subjects.length){
+  document.getElementById("studyList").innerHTML=
+  "<div class='panel'>इस शाखा में अभी विषय नहीं जोड़े गए हैं। Admin Panel से विषय जोड़ें।</div>";
+  return;
+ }
+ document.getElementById("studyList").innerHTML=
+ `<div class="grid">`+subjects.map((s,i)=>`
+ <div class="card" onclick="openSubject(${i})">
+ <div class="emoji">📘</div><h3>${safe(s)}</h3>
+ <p>विषय खोलें</p></div>`).join("")+`</div>`;
+ currentItems=subjects;
+}
+function openSubject(index){
+ currentSubject=currentItems[index];
+ currentLevel="chapters";
+ hidePages();
+ document.getElementById("studyPage").classList.remove("hidden");
+ document.getElementById("pageTitle").textContent=currentSubject+" – अध्याय";
+ let chapters=data.filter(x=>
+ x.category==="पॉलिटेक्निक" &&
+ normalizeBranch(x.branch)===currentBranch &&
+ x.subject===currentSubject
+ );
+ currentItems=chapters;
+ if(!chapters.length){
+  document.getElementById("studyList").innerHTML=
+  "<div class='panel'>इस विषय में अभी अध्याय नहीं जोड़े गए हैं। Admin Panel से अध्याय जोड़ें।</div>";
+  return;
+ }
+ document.getElementById("studyList").innerHTML=
+ chapters.map((x,i)=>`
+ <div class="card" onclick="openChapter(${i})">
+ <div class="emoji">📖</div>
+ <h3>${safe(x.chapter)}</h3>
+ <p>अध्याय पढ़ें</p></div>`).join("");
+}
+function openChapter(index){
+ const x=currentItems[index];
+ currentLevel="chapter";
+ hidePages();
+ document.getElementById("studyPage").classList.remove("hidden");
+ document.getElementById("pageTitle").textContent=x.chapter;
+ document.getElementById("studyList").innerHTML=`
+ <div class="panel">
+ <p><b>शाखा:</b> ${safe(x.branch)}</p>
+ <p><b>विषय:</b> ${safe(x.subject)}</p>
+ <h3>${safe(x.chapter)}</h3>
+ <p style="white-space:pre-wrap">${safe(x.notes)}</p>
+ ${x.link?`<p><a href="${safe(x.link)}" target="_blank" rel="noopener">📄 PDF / वीडियो खोलें</a></p>`:""}
+ </div>`;
+}
+function goBack(){
+ if(currentLevel==="chapter") openSubjectAgain();
+ else if(currentLevel==="chapters") openBranchAgain();
+ else if(currentLevel==="subjects") showBranches();
+ else home();
+}
+function openSubjectAgain(){
+ let subjects=data.filter(x=>x.category==="पॉलिटेक्निक" && normalizeBranch(x.branch)===currentBranch).map(x=>x.subject);
+ if(currentBranch==="Electrical") subjects=electricalSubjects.concat(subjects);
+ currentItems=[...new Set(subjects.filter(Boolean))];
+ openSubject(currentItems.indexOf(currentSubject));
+}
+function openBranchAgain(){
+ const index=branches.findIndex(x=>x[0]===currentBranch);
+ openBranch(index);
+}
+function normalizeBranch(value){
+ return String(value||"").split(",")[0].trim();
 }
 function showAdmin(){
  hidePages();
@@ -263,53 +337,54 @@ function login(){
   document.getElementById("loginMessage").textContent="लॉगिन सफल!";
   renderAdmin();
  }else{
-  document.getElementById("loginMessage").textContent="PIN सही नहीं है।";
+  document.getElementById("loginMessage").textContent="PIN गलत है।";
  }
 }
 function addContent(){
  const entry={
   category:document.getElementById("category").value,
-  branch:document.getElementById("branch").value.trim(),
+  branch:document.getElementById("branch").value,
+  semester:document.getElementById("semester").value,
   subject:document.getElementById("subject").value.trim(),
   chapter:document.getElementById("chapter").value.trim(),
   notes:document.getElementById("notes").value.trim(),
   link:document.getElementById("link").value.trim()
  };
- if(!entry.subject || !entry.chapter){
+ if(!entry.subject||!entry.chapter){
   alert("विषय और अध्याय का नाम भरना जरूरी है।");
   return;
  }
  data.push(entry);
  localStorage.setItem("gyaanData",JSON.stringify(data));
- ["branch","subject","chapter","notes","link"].forEach(id=>
- document.getElementById(id).value="");
- document.getElementById("saveMessage").textContent="सामग्री सेव हो गई!";
+ ["subject","chapter","notes","link"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("saveMessage").textContent="सामग्री जुड़ गई!";
  renderAdmin();
 }
 function renderAdmin(){
  const area=document.getElementById("adminList");
- if(!data.length){area.innerHTML="अभी कोई सामग्री नहीं है।";return;}
+ if(!data.length){area.innerHTML="अभी सामग्री नहीं है।";return;}
  area.innerHTML=data.map((x,i)=>`
  <div class="item">
- <b>${safe(x.category)} – ${safe(x.subject)}</b>
- <p>${safe(x.chapter)}</p>
+ <b>${safe(x.category)} – ${safe(x.branch)}</b>
+ <p>${safe(x.subject)} – ${safe(x.chapter)}</p>
  <button class="danger" onclick="deleteContent(${i})">हटाएँ</button>
  </div>`).join("");
 }
 function deleteContent(i){
- if(confirm("क्या आप यह सामग्री हटाना चाहते हैं?")){
+ if(confirm("क्या यह सामग्री हटानी है?")){
   data.splice(i,1);
   localStorage.setItem("gyaanData",JSON.stringify(data));
   renderAdmin();
  }
 }
+function showAll(){
+ showStudyPage("सभी सामग्री",data);
+}
 function safe(value){
  return String(value||"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
 </script>
-
 </body>
 </html>
