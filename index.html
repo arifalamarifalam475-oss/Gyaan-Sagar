@@ -4,118 +4,312 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123B32">
-<title>ज्ञान सागर</title>
+<title>ज्ञान सागर | शिक्षा का महासागर</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f2f7f4;
- color:#18372d;
+ margin:0;font-family:Arial,sans-serif;
+ background:#f2f6ff;color:#172554;
 }
 header{
- background:linear-gradient(135deg,#123b32,#24785b);
- color:white;
- text-align:center;
- padding:30px 15px;
- border-radius:0 0 25px 25px;
+ background:linear-gradient(120deg,#102c70,#087eaa);
+ color:white;padding:25px 15px;text-align:center;
 }
-.logo{
- width:75px;height:75px;
- background:#ffc65b;
- color:#123b32;
- border-radius:22px;
- margin:auto;
- display:grid;
- place-items:center;
- font-size:38px;
- font-weight:bold;
+header h1{font-size:32px;margin:5px}
+header p{margin:7px;font-size:14px}
+nav{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:9px;background:#fff;padding:12px;
+ position:sticky;top:0;z-index:5;
+ box-shadow:0 2px 8px #0001;
 }
-header h1{font-size:30px;margin:12px 0 5px}
-header p{margin:5px;font-size:14px}
-main{padding:18px;max-width:850px;margin:auto}
-.search{
- width:100%;padding:14px;
- border:1px solid #ddd;
- border-radius:13px;
- font-size:16px;
- margin-bottom:20px;
-}
-h2{font-size:21px;margin:20px 0 12px}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.card{
- background:white;
- border-radius:16px;
- padding:19px 10px;
- text-align:center;
- box-shadow:0 3px 12px #0000000d;
- border:1px solid #e4eee7;
+button{
+ border:0;border-radius:9px;padding:11px 15px;
+ background:#1263a5;color:white;font-weight:bold;
  cursor:pointer;
 }
-.card .icon{font-size:30px}
-.card h3{font-size:15px;margin:9px 0 0}
+button:hover{opacity:.88}
+nav button{background:#e7f1ff;color:#124477}
+.container{max-width:1050px;margin:auto;padding:17px}
+.welcome{
+ background:white;border-radius:16px;padding:23px;
+ text-align:center;box-shadow:0 3px 12px #0001;
+}
+h2{color:#104c83}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:13px;margin-top:15px;
+}
+.card{
+ background:white;border-radius:13px;padding:19px 12px;
+ text-align:center;box-shadow:0 2px 9px #0001;
+ cursor:pointer;border:1px solid #e2eaf5;
+}
+.card .emoji{font-size:30px}
+.card h3{font-size:16px;margin:9px 0 3px}
+.card p{font-size:12px;color:#64748b;margin:4px}
+.panel{
+ background:white;padding:19px;border-radius:14px;
+ margin:15px 0;box-shadow:0 2px 9px #0001;
+}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0 13px;
+ border:1px solid #cbd5e1;border-radius:8px;
+ font-size:15px;background:white;
+}
+textarea{min-height:100px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+.item{
+ background:#f5f8ff;padding:13px;border-radius:9px;
+ margin:9px 0;border:1px solid #dbeafe;
+}
+.item a{color:#075eaa;word-break:break-all}
+.hidden{display:none}
+.back{background:#475569;margin-bottom:12px}
+.danger{background:#b42318}
+.green{background:#15803d}
+.small{font-size:12px;color:#64748b}
 footer{
- text-align:center;
- padding:25px;
- color:#64776c;
- font-size:13px;
+ background:#102c70;color:white;text-align:center;
+ padding:22px;margin-top:30px;
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">ज्ञ</div>
+ <div style="font-size:38px">🌊</div>
  <h1>ज्ञान सागर</h1>
- <p>ज्ञान ही सबसे बड़ी शक्ति है</p>
+ <p>शिक्षा का महासागर – ज्ञान सबके लिए</p>
  <p>निर्माता: आरिफ आलम</p>
 </header>
 
-<main>
- <input class="search" placeholder="🔍 अपना विषय या परीक्षा खोजें">
+<nav>
+ <button onclick="home()">होम</button>
+ <button onclick="showAdmin()">Admin Panel</button>
+ <button onclick="showAll()">सभी सामग्री</button>
+</nav>
+
+<main class="container">
+
+<section id="homePage">
+ <div class="welcome">
+  <h2>आपका ज्ञान सागर में स्वागत है!</h2>
+  <p>स्कूल से लेकर प्रतियोगी परीक्षाओं तक पढ़ाई की सामग्री एक ही जगह।</p>
+ </div>
 
  <h2>📚 स्कूल शिक्षा</h2>
+ <div class="grid" id="classGrid"></div>
+
+ <h2>🎯 सरकारी परीक्षाएँ</h2>
+ <div class="grid" id="examGrid"></div>
+
+ <h2>🎓 उच्च एवं तकनीकी शिक्षा</h2>
+ <div class="grid" id="higherGrid"></div>
+
+ <h2>📖 अन्य सुविधाएँ</h2>
  <div class="grid">
-  <div class="card"><div class="icon">📘</div><h3>कक्षा 6–12</h3></div>
-  <div class="card"><div class="icon">📖</div><h3>NCERT पुस्तकें</h3></div>
+  <div class="card" onclick="showAll()">
+   <div class="emoji">📚</div><h3>सभी नोट्स</h3>
+  </div>
+  <div class="card" onclick="showAll()">
+   <div class="emoji">📄</div><h3>PDF लाइब्रेरी</h3>
+  </div>
+ </div>
+</section>
+
+<section id="contentPage" class="hidden">
+ <button class="back" onclick="home()">← वापस जाएँ</button>
+ <h2 id="contentTitle">पढ़ाई की सामग्री</h2>
+ <div id="contentList"></div>
+</section>
+
+<section id="adminPage" class="hidden">
+ <button class="back" onclick="home()">← होम पर जाएँ</button>
+ <div class="panel">
+  <h2>🔐 Admin Panel</h2>
+  <p class="small">यह शुरुआती स्थानीय डेमो पैनल है। इसमें पासवर्ड सुरक्षा ऑनलाइन स्तर की नहीं है।</p>
+  <label>Admin PIN डालें</label>
+  <input id="adminPin" type="password" placeholder="PIN">
+  <button onclick="login()">लॉगिन</button>
+  <p id="loginMessage"></p>
  </div>
 
- <h2>🏆 प्रतियोगी परीक्षाएँ</h2>
- <div class="grid">
-  <div class="card"><div class="icon">📝</div><h3>SSC</h3></div>
-  <div class="card"><div class="icon">🏛️</div><h3>UPSC</h3></div>
-  <div class="card"><div class="icon">🛡️</div><h3>पुलिस भर्ती</h3></div>
-  <div class="card"><div class="icon">🚆</div><h3>RRB रेलवे</h3></div>
-  <div class="card"><div class="icon">🎖️</div><h3>NDA</h3></div>
-  <div class="card"><div class="icon">🔥</div><h3>अग्निवीर</h3></div>
- </div>
+ <div id="adminTools" class="hidden">
+  <div class="panel">
+   <h2>➕ नई सामग्री जोड़ें</h2>
 
- <h2>🎓 उच्च शिक्षा</h2>
- <div class="grid">
-  <div class="card"><div class="icon">🔧</div><h3>पॉलिटेक्निक</h3></div>
-  <div class="card"><div class="icon">🎓</div><h3>BA</h3></div>
-  <div class="card"><div class="icon">🔬</div><h3>BSc</h3></div>
-  <div class="card"><div class="icon">🧪</div><h3>MSc</h3></div>
- </div>
+   <label>शिक्षा विभाग चुनें</label>
+   <select id="category">
+    <option>कक्षा 6</option><option>कक्षा 7</option>
+    <option>कक्षा 8</option><option>कक्षा 9</option>
+    <option>कक्षा 10</option><option>कक्षा 11</option>
+    <option>कक्षा 12</option>
+    <option>SSC</option><option>UPSC</option>
+    <option>रेलवे (RRB)</option><option>पुलिस</option>
+    <option>NDA</option><option>अग्निवीर</option>
+    <option>पॉलिटेक्निक</option>
+    <option>BA</option><option>BSc</option><option>MSc</option>
+   </select>
 
- <h2>🌐 अन्य सुविधाएँ</h2>
- <div class="grid">
-  <div class="card"><div class="icon">📺</div><h3>लाइव क्लास</h3></div>
-  <div class="card"><div class="icon">📄</div><h3>PDF लाइब्रेरी</h3></div>
-  <div class="card"><div class="icon">⬇️</div><h3>मेरे डाउनलोड</h3></div>
-  <div class="card"><div class="icon">⚙️</div><h3>ज्ञान प्रबंधन</h3></div>
+   <label>शाखा / सेमेस्टर (यदि लागू हो)</label>
+   <input id="branch" placeholder="जैसे Electrical, प्रथम सेमेस्टर">
+
+   <label>विषय का नाम</label>
+   <input id="subject" placeholder="जैसे Applied Mathematics">
+
+   <label>अध्याय का नाम</label>
+   <input id="chapter" placeholder="जैसे त्रिकोणमिति">
+
+   <label>नोट्स या पाठ लिखें</label>
+   <textarea id="notes" placeholder="यहाँ पढ़ाई की सामग्री लिखें..."></textarea>
+
+   <label>PDF या वीडियो का लिंक (वैकल्पिक)</label>
+   <input id="link" type="url" placeholder="https://...">
+
+   <button class="green" onclick="addContent()">सामग्री सेव करें</button>
+   <p id="saveMessage"></p>
+  </div>
+
+  <div class="panel">
+   <h2>🗂️ जोड़ी गई सामग्री</h2>
+   <div id="adminList"></div>
+  </div>
  </div>
+</section>
+
 </main>
 
 <footer>
- ज्ञान सागर © 2026<br>
- निर्माता: आरिफ आलम
+ <h3>ज्ञान सागर</h3>
+ <p>निर्माता: आरिफ आलम</p>
+ <p>ज्ञान बाँटें, भविष्य सँवारें।</p>
 </footer>
+
+<script>
+const classes = [
+ ["कक्षा 6","📘"],["कक्षा 7","📗"],["कक्षा 8","📙"],
+ ["कक्षा 9","📕"],["कक्षा 10","📒"],["कक्षा 11","📚"],
+ ["कक्षा 12","🎓"]
+];
+
+const exams = [
+ ["SSC","📝"],["UPSC","🏛️"],["रेलवे (RRB)","🚆"],
+ ["पुलिस","👮"],["NDA","✈️"],["अग्निवीर","🪖"]
+];
+
+const higher = [
+ ["पॉलिटेक्निक","⚡"],["BA","📖"],["BSc","🔬"],["MSc","🎓"]
+];
+
+let data = JSON.parse(localStorage.getItem("gyaanData") || "[]");
+
+function makeCards(list,id){
+ document.getElementById(id).innerHTML=list.map(x=>
+ `<div class="card" onclick="openCategory('${x[0]}')">
+ <div class="emoji">${x[1]}</div><h3>${x[0]}</h3>
+ <p>खोलने के लिए दबाएँ</p></div>`
+ ).join("");
+}
+makeCards(classes,"classGrid");
+makeCards(exams,"examGrid");
+makeCards(higher,"higherGrid");
+
+function hidePages(){
+ ["homePage","contentPage","adminPage"].forEach(id=>
+ document.getElementById(id).classList.add("hidden"));
+}
+function home(){
+ hidePages();
+ document.getElementById("homePage").classList.remove("hidden");
+}
+function openCategory(name){
+ hidePages();
+ document.getElementById("contentPage").classList.remove("hidden");
+ document.getElementById("contentTitle").textContent=name;
+ renderContent(name);
+}
+function showAll(){
+ hidePages();
+ document.getElementById("contentPage").classList.remove("hidden");
+ document.getElementById("contentTitle").textContent="सभी सामग्री";
+ renderContent("");
+}
+function renderContent(category){
+ const list=data.filter(x=>!category || x.category===category);
+ const area=document.getElementById("contentList");
+ if(!list.length){
+  area.innerHTML="<div class='panel'>अभी इस विभाग में सामग्री नहीं जोड़ी गई है।</div>";
+  return;
+ }
+ area.innerHTML=list.map(x=>`
+ <div class="item">
+ <h3>${safe(x.subject)}</h3>
+ <p><b>${safe(x.category)}</b> ${x.branch?" | "+safe(x.branch):""}</p>
+ <h4>${safe(x.chapter)}</h4>
+ <p style="white-space:pre-wrap">${safe(x.notes)}</p>
+ ${x.link?`<p><a href="${safe(x.link)}" target="_blank" rel="noopener">📄 सामग्री खोलें</a></p>`:""}
+ </div>`).join("");
+}
+function showAdmin(){
+ hidePages();
+ document.getElementById("adminPage").classList.remove("hidden");
+}
+function login(){
+ if(document.getElementById("adminPin").value==="1234"){
+  document.getElementById("adminTools").classList.remove("hidden");
+  document.getElementById("loginMessage").textContent="लॉगिन सफल!";
+  renderAdmin();
+ }else{
+  document.getElementById("loginMessage").textContent="PIN सही नहीं है।";
+ }
+}
+function addContent(){
+ const entry={
+  category:document.getElementById("category").value,
+  branch:document.getElementById("branch").value.trim(),
+  subject:document.getElementById("subject").value.trim(),
+  chapter:document.getElementById("chapter").value.trim(),
+  notes:document.getElementById("notes").value.trim(),
+  link:document.getElementById("link").value.trim()
+ };
+ if(!entry.subject || !entry.chapter){
+  alert("विषय और अध्याय का नाम भरना जरूरी है।");
+  return;
+ }
+ data.push(entry);
+ localStorage.setItem("gyaanData",JSON.stringify(data));
+ ["branch","subject","chapter","notes","link"].forEach(id=>
+ document.getElementById(id).value="");
+ document.getElementById("saveMessage").textContent="सामग्री सेव हो गई!";
+ renderAdmin();
+}
+function renderAdmin(){
+ const area=document.getElementById("adminList");
+ if(!data.length){area.innerHTML="अभी कोई सामग्री नहीं है।";return;}
+ area.innerHTML=data.map((x,i)=>`
+ <div class="item">
+ <b>${safe(x.category)} – ${safe(x.subject)}</b>
+ <p>${safe(x.chapter)}</p>
+ <button class="danger" onclick="deleteContent(${i})">हटाएँ</button>
+ </div>`).join("");
+}
+function deleteContent(i){
+ if(confirm("क्या आप यह सामग्री हटाना चाहते हैं?")){
+  data.splice(i,1);
+  localStorage.setItem("gyaanData",JSON.stringify(data));
+  renderAdmin();
+ }
+}
+function safe(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+</script>
 
 </body>
 </html>
