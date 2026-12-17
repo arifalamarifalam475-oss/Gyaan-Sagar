@@ -1,108 +1,134 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ज्ञान सागर | आरिफ आलम</title>
+<meta name="theme-color" content="#123b70">
+<title>ज्ञान सागर</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
-header{background:linear-gradient(120deg,#102c70,#087eaa);color:white;text-align:center;padding:22px 12px}
-header h1{font-size:32px;margin:8px}nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
-button{border:0;border-radius:9px;padding:11px 15px;background:#1263a5;color:white;font-weight:bold;cursor:pointer}
-nav button{background:#e7f1ff;color:#124477}.container{max-width:1000px;margin:auto;padding:16px}
-.panel,.welcome{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 9px #0001}
-h2{color:#104c83}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:15px 0}
-.card{background:white;border:1px solid #dce7f5;border-radius:13px;padding:18px 10px;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0001}
-.card:active{background:#e8f2ff}.emoji{font-size:30px}.card h3{font-size:16px;margin:9px 0 4px}
-.card p{font-size:12px;color:#64748b;margin:4px}.item{background:#f5f8ff;padding:14px;border-radius:10px;margin:10px 0;border:1px solid #dbeafe}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-textarea{min-height:110px}label{font-weight:bold;font-size:14px}.hidden{display:none}.back{background:#475569;margin-bottom:12px}
-.green{background:#15803d}.danger{background:#b42318}.small{font-size:12px;color:#64748b}footer{background:#102c70;color:white;text-align:center;padding:22px;margin-top:30px}
-a{color:#075eaa;word-break:break-all}.media{max-width:100%;max-height:360px;border-radius:10px;margin:8px 0}.status{padding:10px;border-radius:8px;background:#fff7d6;color:#674d00;margin:10px 0}
-hr{border:0;border-top:1px solid #dbeafe;margin:16px 0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#17243a}
+header{background:linear-gradient(135deg,#123b70,#1769aa);color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+button,.btn{border:0;border-radius:9px;padding:11px 15px;background:#1769aa;color:white;font-size:15px;cursor:pointer}
+button:hover,.btn:hover{opacity:.88}
+main{max-width:1000px;margin:auto;padding:15px}
+h2{color:#123b70}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.tile{background:white;border-radius:13px;padding:20px 10px;text-align:center;box-shadow:0 2px 9px #0001;cursor:pointer;border:1px solid #e1e8f2}
+.tile strong{display:block;margin-top:8px;color:#123b70}
+.tile .emoji{font-size:30px}
+.panel,.item{background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd5e2;border-radius:8px;font-size:15px;background:white}
+textarea{min-height:85px}
+.item img{max-width:100%;max-height:220px;object-fit:contain;border-radius:8px}
+.item h3{color:#123b70;margin:8px 0}
+.item a{display:inline-block;margin:6px 8px 0 0;color:#075da8}
+.small{color:#667085;font-size:13px}
+.hidden{display:none!important}
+.back{background:#58677c;margin-bottom:12px}
+footer{text-align:center;padding:25px;color:#667085}
+#status{padding:10px;border-radius:8px;background:#e7f4ff;margin:10px 0}
 </style>
-<!-- Firebase SDK: Firebase Console में Web App बनाकर नीचे firebaseConfig भरें -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 </head>
 <body>
-<header><div style="font-size:38px">🌊</div><h1>ज्ञान सागर</h1>
-<p>शिक्षा का महासागर – ज्ञान सबके लिए</p><p>निर्माता: आरिफ आलम</p></header>
+
+<header>
+<h1>🌊 ज्ञान सागर</h1>
+<p>शिक्षा • ज्ञान • रोजगार • उज्ज्वल भविष्य</p>
+<p>निर्माता: आरिफ आलम</p>
+</header>
+
 <nav>
-<button onclick="home()">होम</button><button onclick="showLive()">🔴 लाइव क्लास</button>
-<button onclick="showAdmin()">Admin Panel</button><button onclick="showAll()">सभी सामग्री</button>
+<button onclick="goHome()">🏠 होम</button>
+<button onclick="showAdmin()">🔐 एडमिन पैनल</button>
 </nav>
-<main class="container">
-<div id="connectionNotice" class="status">ऑनलाइन सामग्री चालू करने के लिए Firebase सेटअप आवश्यक है।</div>
-<section id="homePage">
-<div class="welcome"><h2>ज्ञान सागर में आपका स्वागत है!</h2><p>स्कूल, कॉलेज, तकनीकी शिक्षा और सरकारी परीक्षाओं की पढ़ाई एक ही जगह।</p></div>
-<h2>📚 स्कूल शिक्षा</h2><div class="grid" id="classGrid"></div>
-<h2>🎯 सरकारी परीक्षाएँ</h2><div class="grid" id="examGrid"></div>
-<h2>🎓 उच्च एवं तकनीकी शिक्षा</h2><div class="grid" id="higherGrid"></div>
-<h2>🌟 विशेष ज्ञान</h2><div class="grid" id="specialGrid"></div>
+
+<main>
+<div id="status">सामग्री लोड हो रही है...</div>
+
+<section id="home">
+<h2>ज्ञान सागर में आपका स्वागत है</h2>
+<p>अपनी शिक्षा या परीक्षा का विभाग चुनें।</p>
+<div class="grid" id="departments"></div>
 </section>
-<section id="studyPage" class="hidden">
-<button class="back" onclick="home()">← होम</button><button class="back" id="backButton" onclick="goBack()">← पीछे</button>
-<h2 id="pageTitle"></h2><div id="studyList"></div>
+
+<section id="sectionPage" class="hidden">
+<button class="back" onclick="goHome()">← वापस होम पर जाएँ</button>
+<h2 id="sectionTitle"></h2>
+<p id="sectionDescription"></p>
+<div class="grid" id="subDepartments"></div>
+<div id="sectionContent"></div>
 </section>
-<section id="livePage" class="hidden">
-<button class="back" onclick="home()">← होम</button><h2>🔴 लाइव क्लास</h2><div id="liveList"></div>
-</section>
-<section id="adminPage" class="hidden">
-<button class="back" onclick="home()">← होम</button>
-<div class="panel"><h2>🔐 Admin Panel</h2>
-<p class="small">एडमिन लॉगिन Firebase Authentication से होगा। पहले Firebase में Admin ईमेल/पासवर्ड अकाउंट बनाएँ।</p>
-<label>Admin ईमेल</label><input id="adminEmail" type="email" placeholder="आपका एडमिन ईमेल">
-<label>पासवर्ड</label><input id="adminPassword" type="password" placeholder="पासवर्ड">
-<button onclick="login()">लॉगिन</button><button class="danger" onclick="logout()">लॉगआउट</button><p id="loginMessage"></p>
+
+<section id="admin" class="hidden">
+<button class="back" onclick="goHome()">← वापस होम पर जाएँ</button>
+<h2>एडमिन पैनल</h2>
+
+<div id="loginBox" class="panel">
+<h3>एडमिन लॉगिन</h3>
+<input id="email" type="email" placeholder="एडमिन ईमेल">
+<input id="password" type="password" placeholder="पासवर्ड">
+<button onclick="login()">लॉगिन करें</button>
+<p id="loginMessage" class="small"></p>
 </div>
+
 <div id="adminTools" class="hidden">
-<div class="panel"><h2>➕ नई सामग्री जोड़ें</h2>
-<label>सामग्री का प्रकार</label><select id="kind" onchange="toggleLiveFields()">
-<option value="study">पाठ / अध्याय</option><option value="biography">महापुरुष एवं विचारक</option><option value="live">लाइव क्लास</option>
+<div class="panel">
+<h3>नई सामग्री जोड़ें</h3>
+
+<label>विभाग चुनें</label>
+<select id="category">
+<option>स्कूल शिक्षा</option>
+<option>सरकारी परीक्षाएँ</option>
+<option>उच्च एवं तकनीकी शिक्षा</option>
+<option>विशेष ज्ञान</option>
+<option>लाइव क्लास</option>
+<option>नौकरी एवं रोजगार</option>
 </select>
-<div id="studyFields">
-<label>विभाग चुनें</label><select id="category">
-<option>कक्षा 6</option><option>कक्षा 7</option><option>कक्षा 8</option><option>कक्षा 9</option><option>कक्षा 10</option><option>कक्षा 11</option><option>कक्षा 12</option>
-<option>SSC</option><option>UPSC</option><option>रेलवे (RRB)</option><option>पुलिस</option><option>NDA</option><option>अग्निवीर</option>
-<option>पॉलिटेक्निक</option><option>BA</option><option>BSc</option><option>MA</option><option>MSc</option>
-</select>
-<label>शाखा (पॉलिटेक्निक के लिए)</label><select id="branch"><option value="">लागू नहीं</option><option>Electrical</option><option>Mechanical</option><option>Civil</option><option>Computer Science</option>
-<option>Electronics</option><option>Automobile</option></select>
-<label>सेमेस्टर</label><select id="semester"><option value="">लागू नहीं</option><option>प्रथम सेमेस्टर</option><option>द्वितीय सेमेस्टर</option><option>तृतीय सेमेस्टर</option><option>चतुर्थ सेमेस्टर</option><option>पंचम सेमेस्टर</option><option>षष्ठम सेमेस्टर</option></select>
-<label>विषय का नाम</label><input id="subject" placeholder="जैसे विज्ञान / Applied Mathematics">
-<label>अध्याय का नाम</label><input id="chapter" placeholder="अध्याय का नाम">
-<label>नोट्स / पाठ</label><textarea id="notes" placeholder="यहाँ सामग्री लिखें"></textarea>
-<label>चित्र अपलोड करें (वैकल्पिक)</label><input id="imageFile" type="file" accept="image/*">
-<label>PDF अपलोड करें (वैकल्पिक)</label><input id="pdfFile" type="file" accept="application/pdf">
-<label>बाहरी PDF / वीडियो लिंक (वैकल्पिक)</label><input id="link" type="url" placeholder="https://...">
+
+<label>उप-विभाग / कक्षा / परीक्षा / शाखा</label>
+<input id="subcategory" placeholder="जैसे कक्षा 9, SSC CGL, इलेक्ट्रिकल">
+
+<label>विषय या सामग्री का शीर्षक</label>
+<input id="title" placeholder="शीर्षक लिखें">
+
+<label>विवरण / नोट्स</label>
+<textarea id="description" placeholder="यहाँ सामग्री का विवरण लिखें"></textarea>
+
+<label>फोटो का ऑनलाइन लिंक (वैकल्पिक)</label>
+<input id="imageUrl" type="url" placeholder="https://...">
+
+<label>PDF का लिंक (वैकल्पिक)</label>
+<input id="pdfUrl" type="url" placeholder="https://...">
+
+<label>वीडियो या लाइव क्लास लिंक (वैकल्पिक)</label>
+<input id="videoUrl" type="url" placeholder="https://...">
+
+<button onclick="addContent()">सामग्री जोड़ें</button>
+<p id="addMessage" class="small"></p>
 </div>
-<div id="bioFields" class="hidden">
-<label>व्यक्ति / विचारक का नाम</label><input id="personName" placeholder="नाम">
-<label>परिचय / क्षेत्र</label><input id="personField" placeholder="जैसे वैज्ञानिक, दार्शनिक, लेखक">
-<label>जीवन परिचय</label><textarea id="personBio" placeholder="जीवन परिचय लिखें"></textarea>
-<label>प्रमुख विचार / योगदान</label><textarea id="personIdeas" placeholder="विचार और योगदान"></textarea>
-<label>फोटो अपलोड करें</label><input id="personImage" type="file" accept="image/*">
+
+<div class="panel">
+<h3>एडमिन खाता</h3>
+<p id="adminEmail"></p>
+<button onclick="logout()">लॉगआउट</button>
 </div>
-<div id="liveFields" class="hidden">
-<label>क्लास का शीर्षक</label><input id="liveTitle" placeholder="जैसे कक्षा 10 विज्ञान – प्रकाश">
-<label>शिक्षक का नाम</label><input id="teacher" placeholder="शिक्षक का नाम">
-<label>कक्षा / कोर्स</label><input id="liveCourse" placeholder="जैसे कक्षा 10 / पॉलिटेक्निक">
-<label>तारीख और समय</label><input id="liveTime" type="datetime-local">
-<label>लाइव वीडियो लिंक (YouTube Live आदि)</label><input id="liveUrl" type="url" placeholder="https://...">
-<label>क्लास का विवरण</label><textarea id="liveDescription"></textarea>
-</div>
-<button class="green" onclick="addContent()">सेव करें</button><p id="saveMessage"></p>
-</div>
-<div class="panel"><h2>जोड़ी गई सामग्री</h2><div id="adminList"></div></div>
 </div>
 </section>
 </main>
-<footer><h3>ज्ञान सागर</h3><p>निर्माता: आरिफ आलम</p><p>ज्ञान बाँटें, भविष्य सँवारें।</p></footer>
+
+<footer>ज्ञान सागर © 2026 | निर्माता: आरिफ आलम</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
-// 1) Firebase Console > Project settings > Your apps > Web app से config लेकर यहाँ भरें।
+// Firebase Configuration
 const firebaseConfig = {
   apiKey: "AIzaSyCs882jtI3sm59wkLYPoKg-c2VBngDwB0g",
   authDomain: "gyan-sagar-b354b.firebaseapp.com",
@@ -112,3 +138,174 @@ const firebaseConfig = {
   appId: "1:149922911482:web:c9f66bae01b37df0eaa543",
   measurementId: "G-P8F8YKTZNG"
 };
+
+let auth=null, db=null, allContent=[];
+let currentCategory="", currentSubcategory="";
+
+const departments=[
+ {name:"स्कूल शिक्षा",icon:"📚",desc:"कक्षा 6 से 12 तक की पढ़ाई",
+  subs:["कक्षा 6","कक्षा 7","कक्षा 8","कक्षा 9","कक्षा 10","कक्षा 11","कक्षा 12"]},
+ {name:"सरकारी परीक्षाएँ",icon:"🏛️",desc:"सरकारी नौकरी की तैयारी",
+  subs:["SSC","UPSC","रेलवे RRB","पुलिस","NDA","अग्निवीर","UPSSSC","अन्य परीक्षाएँ"]},
+ {name:"उच्च एवं तकनीकी शिक्षा",icon:"🎓",desc:"कॉलेज और तकनीकी शिक्षा",
+  subs:["पॉलिटेक्निक","इलेक्ट्रिकल","मैकेनिकल","सिविल","BA","BSc","MA","MSc"]},
+ {name:"विशेष ज्ञान",icon:"💡",desc:"महापुरुष और ज्ञान-विज्ञान",
+  subs:["महापुरुष","महान विचारक","विज्ञान","इतिहास","भूगोल","सामान्य ज्ञान"]},
+ {name:"लाइव क्लास",icon:"▶️",desc:"ऑनलाइन पढ़ाई और लाइव कक्षाएँ",
+  subs:["सभी लाइव क्लास"]},
+ {name:"नौकरी एवं रोजगार",icon:"💼",desc:"नौकरी और आवेदन की जानकारी",
+  subs:["केंद्र सरकार","उत्तर प्रदेश सरकार","रेलवे","बैंक","रक्षा विभाग","अन्य विभाग"]}
+];
+
+function safeText(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function safeUrl(s){
+ try{
+  let u=new URL(s);
+  return (u.protocol==="https:"||u.protocol==="http:")?u.href:"";
+ }catch(e){return "";}
+}
+function setStatus(t){document.getElementById("status").textContent=t;}
+
+function init(){
+ try{
+  firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth();
+  db=firebase.firestore();
+  auth.onAuthStateChanged(user=>{
+   document.getElementById("loginBox").classList.toggle("hidden",!!user);
+   document.getElementById("adminTools").classList.toggle("hidden",!user);
+   if(user) document.getElementById("adminEmail").textContent="लॉगिन: "+user.email;
+  });
+  loadContent();
+ }catch(e){
+  setStatus("Firebase कनेक्शन में समस्या: "+e.message);
+ }
+}
+
+function drawDepartments(){
+ const box=document.getElementById("departments");
+ box.innerHTML=departments.map((d,i)=>`
+  <div class="tile" onclick="openDepartment(${i})">
+   <div class="emoji">${d.icon}</div>
+   <strong>${safeText(d.name)}</strong>
+   <p class="small">${safeText(d.desc)}</p>
+  </div>`).join("");
+}
+
+function goHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("sectionPage").classList.add("hidden");
+ document.getElementById("admin").classList.add("hidden");
+}
+
+function openDepartment(i){
+ let d=departments[i];
+ currentCategory=d.name;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("admin").classList.add("hidden");
+ document.getElementById("sectionPage").classList.remove("hidden");
+ document.getElementById("sectionTitle").textContent=d.name;
+ document.getElementById("sectionDescription").textContent=d.desc;
+ document.getElementById("subDepartments").innerHTML=d.subs.map((s,j)=>`
+  <div class="tile" onclick="openSub(${j})">
+   <div class="emoji">📖</div><strong>${safeText(s)}</strong>
+  </div>`).join("");
+ document.getElementById("sectionContent").innerHTML="";
+}
+
+function openSub(j){
+ let d=departments.find(x=>x.name===currentCategory);
+ currentSubcategory=d.subs[j];
+ showContent();
+}
+
+function showContent(){
+ let list=allContent.filter(x=>
+  x.category===currentCategory &&
+  x.subcategory===currentSubcategory
+ );
+ let box=document.getElementById("sectionContent");
+ box.innerHTML=`<h2>${safeText(currentSubcategory)} की सामग्री</h2>`;
+ if(!list.length){
+  box.innerHTML+=`<div class="panel">अभी इस विभाग में सामग्री नहीं जोड़ी गई है।</div>`;
+  return;
+ }
+ list.forEach(x=>{
+  let img=safeUrl(x.imageUrl),pdf=safeUrl(x.pdfUrl),vid=safeUrl(x.videoUrl);
+  box.innerHTML+=`
+  <article class="item">
+   <h3>${safeText(x.title)}</h3>
+   ${img?`<img src="${img}" alt="सामग्री की फोटो">`:""}
+   <p>${safeText(x.description)}</p>
+   ${pdf?`<p><a href="${pdf}" target="_blank" rel="noopener">📄 PDF खोलें / डाउनलोड करें</a></p>`:""}
+   ${vid?`<p><a href="${vid}" target="_blank" rel="noopener">▶️ वीडियो / लाइव क्लास खोलें</a></p>`:""}
+  </article>`;
+ });
+}
+
+async function loadContent(){
+ try{
+  let snap=await db.collection("content").orderBy("createdAt","desc").get();
+  allContent=snap.docs.map(doc=>({id:doc.id,...doc.data()}));
+  setStatus("ज्ञान सागर ऑनलाइन है। सामग्री लोड हो गई है।");
+  if(currentCategory && currentSubcategory) showContent();
+ }catch(e){
+  setStatus("सामग्री लोड नहीं हुई। इंटरनेट या Firebase Rules जाँचें।");
+ }
+}
+
+function showAdmin(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("sectionPage").classList.add("hidden");
+ document.getElementById("admin").classList.remove("hidden");
+}
+
+async function login(){
+ let email=document.getElementById("email").value.trim();
+ let password=document.getElementById("password").value;
+ let msg=document.getElementById("loginMessage");
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+  msg.textContent="लॉगिन सफल हुआ।";
+ }catch(e){msg.textContent="लॉगिन नहीं हुआ: ईमेल और पासवर्ड जाँचें।";}
+}
+
+async function logout(){
+ try{await auth.signOut();}catch(e){}
+}
+
+async function addContent(){
+ let msg=document.getElementById("addMessage");
+ if(!auth.currentUser){msg.textContent="पहले एडमिन लॉगिन करें।";return;}
+ let entry={
+  category:document.getElementById("category").value,
+  subcategory:document.getElementById("subcategory").value.trim(),
+  title:document.getElementById("title").value.trim(),
+  description:document.getElementById("description").value.trim(),
+  imageUrl:safeUrl(document.getElementById("imageUrl").value.trim()),
+  pdfUrl:safeUrl(document.getElementById("pdfUrl").value.trim()),
+  videoUrl:safeUrl(document.getElementById("videoUrl").value.trim()),
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ };
+ if(!entry.subcategory||!entry.title){
+  msg.textContent="उप-विभाग और शीर्षक भरना जरूरी है।";return;
+ }
+ try{
+  await db.collection("content").add(entry);
+  msg.textContent="सामग्री सफलतापूर्वक जुड़ गई।";
+  ["subcategory","title","description","imageUrl","pdfUrl","videoUrl"].forEach(id=>document.getElementById(id).value="");
+  await loadContent();
+ }catch(e){
+  msg.textContent="सामग्री नहीं जुड़ी। Firebase Rules और एडमिन UID जाँचें।";
+ }
+}
+
+drawDepartments();
+init();
+</script>
+</body>
+</html>
