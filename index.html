@@ -104,61 +104,11 @@ hr{border:0;border-top:1px solid #dbeafe;margin:16px 0}
 <script>
 // 1) Firebase Console > Project settings > Your apps > Web app से config लेकर यहाँ भरें।
 const firebaseConfig = {
-  apiKey: "अपनी_API_KEY_यहाँ_भरें",
-  authDomain: "अपना-project.firebaseapp.com",
-  projectId: "अपना-project-id",
-  storageBucket: "अपना-project.appspot.com",
-  messagingSenderId: "अपना_sender_id",
-  appId: "अपना_app_id"
+  apiKey: "AIzaSyCs882jtI3sm59wkLYPoKg-c2VBngDwB0g",
+  authDomain: "gyan-sagar-b354b.firebaseapp.com",
+  projectId: "gyan-sagar-b354b",
+  storageBucket: "gyan-sagar-b354b.firebasestorage.app",
+  messagingSenderId: "149922911482",
+  appId: "1:149922911482:web:c9f66bae01b37df0eaa543",
+  measurementId: "G-P8F8YKTZNG"
 };
-let db=null, auth=null, storage=null, firebaseReady=false, data=[];
-try {
- if(firebaseConfig.apiKey !== "अपनी_API_KEY_यहाँ_भरें") {
-  firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.firestore(); storage=firebase.storage(); firebaseReady=true;
-  document.getElementById("connectionNotice").textContent="Firebase जुड़ गया है। सामग्री ऑनलाइन लोड होगी।";
- } else { document.getElementById("connectionNotice").textContent="Firebase सेटअप बाकी है। अभी यह डेमो मोड में चलेगा; अलग-अलग मोबाइल पर सामग्री साझा नहीं होगी।"; }
-} catch(e){console.error(e);}
-
-const classes=[["कक्षा 6","📘"],["कक्षा 7","📗"],["कक्षा 8","📙"],["कक्षा 9","📕"],["कक्षा 10","📒"],["कक्षा 11","📚"],["कक्षा 12","🎓"]];
-const exams=[["SSC","📝"],["UPSC","🏛️"],["रेलवे (RRB)","🚆"],["पुलिस","👮"],["NDA","✈️"],["अग्निवीर","🪖"]];
-const higher=[["पॉलिटेक्निक","⚡"],["BA","📖"],["BSc","🔬"],["MA","📚"],["MSc","🎓"]];
-const special=[["महापुरुष एवं विचारक","🌟"]];
-let currentCategory="", currentBranch="", currentSubject="", currentItems=[], currentLevel="";
-function makeCards(list,id,action){document.getElementById(id).innerHTML=list.map(x=>`<div class="card" onclick="${action}('${x[0]}')"><div class="emoji">${x[1]}</div><h3>${x[0]}</h3><p>खोलने के लिए दबाएँ</p></div>`).join("");}
-makeCards(classes,"classGrid","openCategory");makeCards(exams,"examGrid","openCategory");makeCards(higher,"higherGrid","openCategory");makeCards(special,"specialGrid","openCategory");
-function hidePages(){["homePage","studyPage","adminPage","livePage"].forEach(id=>document.getElementById(id).classList.add("hidden"));}
-function home(){hidePages();document.getElementById("homePage").classList.remove("hidden");currentLevel="";}
-function safe(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function openCategory(name){currentCategory=name;currentLevel="category";if(name==="पॉलिटेक्निक"){showBranches();return;}showStudyPage(name,data.filter(x=>x.category===name || (name==="महापुरुष एवं विचारक" && x.type==="biography")));}
-function showStudyPage(title,items){hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent=title;const area=document.getElementById("studyList");
-if(!items.length){area.innerHTML="<div class='panel'>अभी सामग्री नहीं जोड़ी गई है। Admin Panel से सामग्री जोड़ें।</div>";return;}
-area.innerHTML=items.map((x,i)=>`<div class="item"><h3>${safe(x.type==="biography"?x.personName:x.subject)}</h3><p>${safe(x.branch||"")} ${safe(x.semester||"")}</p><h4>${safe(x.type==="biography"?x.personField:x.chapter)}</h4>${x.imageUrl?`<img class="media" src="${safe(x.imageUrl)}" alt="अध्याय का चित्र">`:""}<p style="white-space:pre-wrap">${safe(x.type==="biography"?x.personBio:x.notes)}</p>${x.personIdeas?`<h4>विचार एवं योगदान</h4><p style="white-space:pre-wrap">${safe(x.personIdeas)}</p>`:""}${x.pdfUrl?`<p><a href="${safe(x.pdfUrl)}" target="_blank" rel="noopener">📄 PDF खोलें / डाउनलोड करें</a></p>`:""}${x.link?`<p><a href="${safe(x.link)}" target="_blank" rel="noopener">🔗 अतिरिक्त सामग्री खोलें</a></p>`:""}</div>`).join("");}
-const branches=[["Electrical","⚡"],["Mechanical","⚙️"],["Civil","🏗️"],["Computer Science","💻"],["Electronics","🔌"],["Automobile","🚗"]];
-function showBranches(){currentLevel="branches";hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent="पॉलिटेक्निक – शाखाएँ";document.getElementById("studyList").innerHTML='<div class="grid">'+branches.map((b,i)=>`<div class="card" onclick="openBranch(${i})"><div class="emoji">${b[1]}</div><h3>${b[0]}</h3></div>`).join("")+'</div>';}
-function openBranch(i){currentBranch=branches[i][0];currentLevel="subjects";let subjects=[...new Set(data.filter(x=>x.category==="पॉलिटेक्निक"&&x.branch===currentBranch).map(x=>x.subject).filter(Boolean))];hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent=currentBranch+" – विषय";document.getElementById("studyList").innerHTML=subjects.length?'<div class="grid">'+subjects.map((s,j)=>`<div class="card" onclick="openSubject(${j})"><div class="emoji">📘</div><h3>${safe(s)}</h3></div>`).join("")+'</div>':"<div class='panel'>इस शाखा में अभी विषय नहीं जोड़े गए हैं।</div>";currentItems=subjects;}
-function openSubject(i){currentSubject=currentItems[i];currentLevel="chapters";let items=data.filter(x=>x.category==="पॉलिटेक्निक"&&x.branch===currentBranch&&x.subject===currentSubject);currentItems=items;hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent=currentSubject+" – अध्याय";document.getElementById("studyList").innerHTML=items.length?items.map((x,j)=>`<div class="card" onclick="openChapter(${j})"><div class="emoji">📖</div><h3>${safe(x.chapter)}</h3><p>${safe(x.semester)}</p></div>`).join(""):"<div class='panel'>इस विषय में अध्याय नहीं हैं।</div>";}
-function openChapter(i){let x=currentItems[i];currentLevel="chapter";showStudyPage(x.chapter,[x]);}
-function goBack(){if(currentLevel==="chapter")reopenChapters();else if(currentLevel==="chapters")openBranch(branches.findIndex(x=>x[0]===currentBranch));else if(currentLevel==="subjects")showBranches();else home();}
-function reopenChapters(){let items=data.filter(x=>x.category==="पॉलिटेक्निक"&&x.branch===currentBranch&&x.subject===currentSubject);currentItems=items;currentLevel="chapters";hidePages();document.getElementById("studyPage").classList.remove("hidden");document.getElementById("pageTitle").textContent=currentSubject+" – अध्याय";document.getElementById("studyList").innerHTML=items.length?items.map((x,j)=>`<div class="card" onclick="openChapter(${j})"><div class="emoji">📖</div><h3>${safe(x.chapter)}</h3><p>${safe(x.semester)}</p></div>`).join(""):"<div class='panel'>इस विषय में अध्याय नहीं हैं।</div>";}
-function showLive(){hidePages();document.getElementById("livePage").classList.remove("hidden");let lives=data.filter(x=>x.type==="live");document.getElementById("liveList").innerHTML=lives.length?lives.map(x=>`<div class="item"><h3>🔴 ${safe(x.liveTitle)}</h3><p>शिक्षक: ${safe(x.teacher)} | ${safe(x.liveCourse)}</p><p>${safe(x.liveTime||"समय घोषित नहीं")}</p><p>${safe(x.liveDescription)}</p><p><a href="${safe(x.liveUrl)}" target="_blank" rel="noopener">लाइव क्लास में जाएँ</a></p></div>`).join(""):"<div class='panel'>अभी कोई लाइव क्लास निर्धारित नहीं है।</div>";}
-function showAdmin(){hidePages();document.getElementById("adminPage").classList.remove("hidden");}
-function toggleLiveFields(){let k=document.getElementById("kind").value;document.getElementById("studyFields").classList.toggle("hidden",k!=="study");document.getElementById("bioFields").classList.toggle("hidden",k!=="biography");document.getElementById("liveFields").classList.toggle("hidden",k!=="live");}
-async function login(){if(!firebaseReady){document.getElementById("loginMessage").textContent="पहले Firebase सेटअप करें।";return;}try{await auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);document.getElementById("adminTools").classList.remove("hidden");document.getElementById("loginMessage").textContent="लॉगिन सफल!";renderAdmin();}catch(e){document.getElementById("loginMessage").textContent="लॉगिन नहीं हुआ: "+e.message;}}
-async function logout(){if(auth)await auth.signOut();document.getElementById("adminTools").classList.add("hidden");document.getElementById("loginMessage").textContent="लॉगआउट हो गया।";}
-async function uploadFile(file,folder){if(!file)return "";if(!firebaseReady)throw new Error("PDF/फोटो अपलोड के लिए Firebase Storage सेटअप करें।");let ref=storage.ref().child(folder+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_"));let snap=await ref.put(file);return await snap.ref.getDownloadURL();}
-async function addContent(){if(!firebaseReady){alert("ऑनलाइन सेव करने से पहले Firebase सेटअप करना होगा।");return;}if(!auth.currentUser){alert("पहले Admin लॉगिन करें।");return;}
-let k=document.getElementById("kind").value, entry={type:k,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-try{
-if(k==="study"){entry.category=document.getElementById("category").value;entry.branch=document.getElementById("branch").value;entry.semester=document.getElementById("semester").value;entry.subject=document.getElementById("subject").value.trim();entry.chapter=document.getElementById("chapter").value.trim();entry.notes=document.getElementById("notes").value.trim();entry.link=document.getElementById("link").value.trim();if(!entry.subject||!entry.chapter){alert("विषय और अध्याय का नाम भरें।");return;}entry.imageUrl=await uploadFile(document.getElementById("imageFile").files[0],"images");entry.pdfUrl=await uploadFile(document.getElementById("pdfFile").files[0],"pdfs");}
-if(k==="biography"){entry.category="महापुरुष एवं विचारक";entry.personName=document.getElementById("personName").value.trim();entry.personField=document.getElementById("personField").value.trim();entry.personBio=document.getElementById("personBio").value.trim();entry.personIdeas=document.getElementById("personIdeas").value.trim();if(!entry.personName){alert("नाम लिखें।");return;}entry.imageUrl=await uploadFile(document.getElementById("personImage").files[0],"people");}
-if(k==="live"){entry.liveTitle=document.getElementById("liveTitle").value.trim();entry.teacher=document.getElementById("teacher").value.trim();entry.liveCourse=document.getElementById("liveCourse").value.trim();entry.liveTime=document.getElementById("liveTime").value;entry.liveUrl=document.getElementById("liveUrl").value.trim();entry.liveDescription=document.getElementById("liveDescription").value.trim();if(!entry.liveTitle||!entry.liveUrl){alert("क्लास का शीर्षक और लाइव लिंक जरूरी है।");return;}}
-await db.collection("content").add(entry);document.getElementById("saveMessage").textContent="सामग्री ऑनलाइन सेव हो गई।";await loadData();renderAdmin();
-}catch(e){alert("सेव नहीं हुआ: "+e.message);}}
-async function loadData(){if(!firebaseReady)return;try{let snap=await db.collection("content").orderBy("createdAt","desc").get();data=snap.docs.map(d=>({id:d.id,...d.data()}));}catch(e){console.error(e);document.getElementById("connectionNotice").textContent="डेटा लोड नहीं हुआ। Firebase Rules और Firestore सेटिंग जाँचें।";}}
-function renderAdmin(){let area=document.getElementById("adminList");if(!data.length){area.innerHTML="अभी सामग्री नहीं है।";return;}area.innerHTML=data.map(x=>`<div class="item"><b>${safe(x.category||x.type)} – ${safe(x.subject||x.personName||x.liveTitle)}</b><p>${safe(x.chapter||x.personField||x.teacher||"")}</p><button class="danger" onclick="deleteContent('${x.id}')">हटाएँ</button></div>`).join("");}
-async function deleteContent(id){if(!confirm("क्या यह सामग्री हटानी है?"))return;try{await db.collection("content").doc(id).delete();await loadData();renderAdmin();}catch(e){alert("हटाया नहीं जा सका: "+e.message);}}
-function showAll(){showStudyPage("सभी सामग्री",data.filter(x=>x.type!=="live"));}
-async function startApp(){if(firebaseReady)await loadData();}
-startApp();
-</script>
-</body></html>
