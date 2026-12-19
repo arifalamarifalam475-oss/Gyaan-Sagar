@@ -504,8 +504,42 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+ <div id="splashScreen" style="position:fixed;inset:0;z-index:999999;background:#123b70;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;font-weight:bold;font-size:28px;> <img src="/Gyaan-Sagar/icons/icon-512.png" style="width:180px;height:180px;object-fit:contain;"> <div>ज्ञान सागर</div> <p style="font-size:14px;">शिक्षा का महासागर – ज्ञान सबके लिए</p> </div> <script> window.addEventListener("load", function () { setTimeout(function () { document.getElementById("splashScreen").remove(); }, 1500); }); </script>
+<script>
+(function () {
+  const splash = document.createElement("div");
 
+  splash.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    background:#123b70;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+  `;
+
+  const logo = document.createElement("img");
+  logo.src = "/Gyaan-Sagar/icons/icon-512.png";
+  logo.style.cssText = "width:180px;height:180px;object-fit:contain;";
+
+  const name = document.createElement("div");
+  name.textContent = "ज्ञान सागर";
+
+  const subtitle = document.createElement("p");
+  subtitle.textContent = "शिक्षा का महासागर – ज्ञान सबके लिए";
+  subtitle.style.fontSize = "14px";
+
+  splash.append(logo, name, subtitle);
+  document.body.appendChild(splash);
+
+  setTimeout(() => splash.remove(), 1500);
+})();
+</script>
 </body>
 </html>
-</body>
-</html>
+
