@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b70">
+ <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>ज्ञान सागर</title>
 <style>
 *{box-sizing:border-box}
@@ -487,5 +489,23 @@ function showAll(){
  showPage("सभी सामग्री",renderItems(data));
 }
 </script>
+ </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/Gyaan-Sagar/sw.js")
+      .then(function () {
+        console.log("ज्ञान सागर ऑफलाइन सुविधा चालू");
+      })
+      .catch(function (error) {
+        console.log("Service Worker error:", error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
 </body>
 </html>
