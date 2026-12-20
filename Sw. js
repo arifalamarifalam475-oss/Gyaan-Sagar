@@ -5,8 +5,8 @@ const APP_FILES = [
   "/Gyaan-Sagar/",
   "/Gyaan-Sagar/index.html",
   "/Gyaan-Sagar/manifest.webmanifest",
-  "/Gyaan-Sagar/icons/icon-192.png",
-  "/Gyaan-Sagar/icons/icon-512.png"
+  "/Gyaan-Sagar/icon-192.png",
+"/Gyaan-Sagar/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
