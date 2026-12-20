@@ -1,28 +1,20 @@
 
-const CACHE_NAME = "gyan-sagar-v2";
+const CACHE_NAME = "gyan-sagar-v3";
 
 const APP_FILES = [
   "/Gyaan-Sagar/",
   "/Gyaan-Sagar/index.html",
   "/Gyaan-Sagar/manifest.webmanifest",
-  "/Gyaan-Sagar/icon-192.png",
-"/Gyaan-Sagar/icon-512.png"
+  "/Gyaan-Sagar/icons/icon-192.png",
+  "/Gyaan-Sagar/icons/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(APP_FILES).catch(() =>
-        Promise.all(
-          APP_FILES.map(file =>
-            cache.add(file).catch(() => null)
-          )
-        )
-      )
-    )
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_FILES))
+      .then(() => self.skipWaiting())
   );
-
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
@@ -36,10 +28,8 @@ self.addEventListener("activate", event => {
           )
           .map(key => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", event => {
@@ -52,14 +42,12 @@ self.addEventListener("fetch", event => {
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        if (response && response.ok) {
+        if (response.ok) {
           const copy = response.clone();
-
           caches.open(CACHE_NAME).then(cache =>
             cache.put(event.request, copy)
           );
         }
-
         return response;
       })
       .catch(async () => {
