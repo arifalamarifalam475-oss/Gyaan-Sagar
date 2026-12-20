@@ -271,6 +271,259 @@ function initFirebase(){
 window.addEventListener("load",()=>{setTimeout(()=>{const s=$("splashScreen");if(s){s.style.opacity="0";setTimeout(()=>s.remove(),400);}},1100);});
 updateSubcategories();updateScopeUI();initFirebase();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/Gyaan-Sagar/sw.js").catch(e=>console.log("SW:",e)));}
+ 
+// ===== SSC SECTION: GYAAN SAGAR =====
+(function () {
+
+  const sscSubjects = [
+    "रीजनिंग",
+    "गणित",
+    "हिंदी",
+    "अंग्रेजी",
+    "करंट अफेयर्स",
+    "GK / GS"
+  ];
+
+  const gkSubjects = [
+    "भारतीय इतिहास",
+    "विश्व इतिहास",
+    "भारतीय भूगोल",
+    "विश्व भूगोल",
+    "भारतीय संविधान एवं राजनीति",
+    "भारतीय अर्थव्यवस्था",
+    "भौतिक विज्ञान",
+    "रसायन विज्ञान",
+    "जीव विज्ञान",
+    "पर्यावरण एवं पारिस्थितिकी",
+    "कंप्यूटर ज्ञान",
+    "विविध सामान्य ज्ञान"
+  ];
+
+  // Admin form में GK का अलग उपविषय
+  const subWrap = document.createElement("div");
+  subWrap.id = "sscSubSubjectWrap";
+  subWrap.innerHTML = `
+    <label>GK / GS का उपविषय</label>
+    <select id="subSubject">
+      <option value="">उपविषय चुनें</option>
+      ${gkSubjects.map(x =>
+        `<option value="${x}">${x}</option>`
+      ).join("")}
+    </select>
+  `;
+
+  $("chapter").parentElement.parentElement.after(subWrap);
+
+  function updateSSCSubSubject() {
+    const show =
+      $("category").value === "सरकारी परीक्षाएँ" &&
+      $("subcategory").value === "SSC" &&
+      $("subject").value.trim() === "GK / GS";
+
+    subWrap.classList.toggle("hidden", !show);
+  }
+
+  $("category").addEventListener("change", updateSSCSubSubject);
+  $("subcategory").addEventListener("change", updateSSCSubSubject);
+  $("subject").addEventListener("input", updateSSCSubSubject);
+
+  // पुराना नेविगेशन सुरक्षित रखें
+  const oldRenderPath = renderPath;
+
+  window.renderPath = function () {
+    const cat = getLast("category");
+    const exam = getLast("subcategory");
+
+    if (cat !== "सरकारी परीक्षाएँ" || exam !== "SSC") {
+      return oldRenderPath();
+    }
+
+    const subject = getLast("subject");
+    const subSubject = getLast("subSubject");
+    const chapter = getLast("chapter");
+
+    showPage("contentPage");
+    $("crumb").textContent =
+      currentPath.map(x => x.value).join(" › ");
+
+    let html = "";
+    let title = "SSC – तैयारी केंद्र";
+
+    // SSC के छह मुख्य बॉक्स
+    if (!subject) {
+      html = makeTiles(sscSubjects, v =>
+        `<button class="tile"
+          onclick="openNode('subject',${JSON.stringify(v).replace(/"/g,'&quot;')})">
+          ${esc(v)}
+          <small>विषय खोलें</small>
+        </button>`
+      );
+    }
+
+    // GK / GS के अंदर अलग-अलग विषय
+    else if (subject === "GK / GS" && !subSubject) {
+      title = "GK / GS – सभी विषय";
+
+      html = makeTiles(gkSubjects, v =>
+        `<button class="tile"
+          onclick="openNode('subSubject',${JSON.stringify(v).replace(/"/g,'&quot;')})">
+          ${esc(v)}
+          <small>अध्याय देखने के लिए दबाएँ</small>
+        </button>`
+      );
+    }
+
+    else {
+      const records = data.filter(x => {
+        if (x.type === "live") return false;
+
+        const belongs =
+          matchesExam(x, "SSC") ||
+          (
+            x.category === "सरकारी परीक्षाएँ" &&
+            x.subcategory === "SSC" &&
+            x.scope !== "common" &&
+            x.scope !== "exam"
+          );
+
+        if (!belongs || x.subject !== subject) return false;
+
+        if (subject === "GK / GS" &&
+            x.subSubject !== subSubject) return false;
+
+        if (chapter && x.chapter !== chapter) return false;
+
+        return true;
+      });
+
+      if (!chapter) {
+        const chapters = unique(records.map(x => x.chapter));
+
+        title = subject === "GK / GS"
+          ? subSubject + " – अध्याय"
+          : subject + " – अध्याय";
+
+        if (chapters.length) {
+          html = makeTiles(chapters, v =>
+            `<button class="tile"
+              onclick="openNode('chapter',${JSON.stringify(v).replace(/"/g,'&quot;')})">
+              ${esc(v)}
+              <small>अध्याय खोलें</small>
+            </button>`
+          );
+        } else {
+          html = records.length
+            ? renderRecords(records)
+            : emptyMessage("अभी इस विषय में सामग्री नहीं जोड़ी गई है।");
+        }
+      } else {
+        title = chapter;
+        html = renderRecords(records);
+      }
+    }
+
+    $("pageTitle").textContent = title;
+    $("contentArea").innerHTML = html;
+  };
+
+  // Admin से सामग्री सेव करना
+  window.saveContent = async function (event) {
+    event.preventDefault();
+
+    if (!isAdmin) {
+      alert("पहले एडमिन लॉगिन करें।");
+      return;
+    }
+
+    const scope = $("scope").value;
+    const examTags = getCheckedExams();
+
+    if ((scope === "common" || scope === "exam") &&
+        !examTags.length) {
+      alert("कम-से-कम एक परीक्षा चुनें।");
+      return;
+    }
+
+    const subject = $("subject").value.trim();
+    const subSubject =
+      subject === "GK / GS" ? $("subSubject").value : "";
+
+    if (
+      $("category").value === "सरकारी परीक्षाएँ" &&
+      $("subcategory").value === "SSC" &&
+      subject === "GK / GS" &&
+      !subSubject
+    ) {
+      alert("GK / GS का उपविषय चुनें।");
+      return;
+    }
+
+    const id = $("editingId").value;
+
+    const record = {
+      type: $("recordType").value,
+      category: $("category").value,
+      subcategory: $("subcategory").value,
+      branch: $("branch").value || "",
+      semester: $("semester").value || "",
+      subject,
+      subSubject,
+      chapter: $("chapter").value.trim(),
+      title: $("title").value.trim(),
+      notes: $("notes").value.trim(),
+      imageUrl: safeUrl($("imageUrl").value),
+      pdfUrl: safeUrl($("pdfUrl").value),
+      videoUrl: safeUrl($("videoUrl").value),
+      scope,
+      examTags,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    try {
+      if (id) {
+        await db.collection("content").doc(id).update(record);
+      } else {
+        record.createdAt =
+          firebase.firestore.FieldValue.serverTimestamp();
+
+        await db.collection("content").add(record);
+      }
+
+      await loadData();
+      resetForm();
+      renderAdminList();
+      setStatus("SSC सामग्री सेव हो गई।", "good");
+
+    } catch (e) {
+      alert("सेव नहीं हुआ: " + e.message);
+    }
+  };
+
+  // पुरानी सामग्री संपादन की सुविधा सुरक्षित रखें
+  const oldEditContent = editContent;
+
+  window.editContent = function (id) {
+    oldEditContent(id);
+
+    const record = data.find(x => x.id === id);
+    if (record) {
+      $("subSubject").value = record.subSubject || "";
+      updateSSCSubSubject();
+    }
+  };
+
+  const oldResetForm = resetForm;
+
+  window.resetForm = function () {
+    oldResetForm();
+    $("subSubject").value = "";
+    updateSSCSubSubject();
+  };
+
+  updateSSCSubSubject();
+
+})();
+
 </script>
 </body>
 </html>
