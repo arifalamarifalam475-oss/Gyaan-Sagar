@@ -85,6 +85,7 @@ const firebaseConfig={
  appId:"1:149922911482:web:c9f66bae01b37df0eaa543",
  measurementId:"G-P8F8YKTZNG"
 };
+
 const MAIN=[
  ["कक्षा 6","🎒"],
  ["कक्षा 7","📘"],
@@ -93,16 +94,9 @@ const MAIN=[
  ["कक्षा 10","📕"],
  ["कक्षा 11","📚"],
  ["कक्षा 12","🎓"],
- ["रीजनिंग","🧠"],
- ["गणित","➗"],
- ["भूगोल","🌍"],
- ["इतिहास","🏛️"],
- ["हिंदी","📖"],
- ["इंग्लिश","🔤"],
- ["करेंट अफेयर्स","📰"],
- ["महान व्यक्ति","👨‍🏫"],
- ["अन्य विषय","➕"]
+ ["पॉलिटेक्निक","🎓"]
 ];
+
 const HISTORY=["प्राचीन इतिहास","मध्यकालीन इतिहास","आधुनिक इतिहास","विश्व इतिहास"];
 let auth,db,isAdmin=false,content=[],suggestions=[],path=[],view="home",visitorId=localStorage.getItem("gsVisitorId")||("v"+Date.now()+Math.random().toString(16).slice(2));
 localStorage.setItem("gsVisitorId",visitorId);
